@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { LuArrowRight } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import Breadcrumbs from "../components/Breadcrumbs";
+import CTABand from "../components/CTABand";
+import NotFoundPage from "./NotFoundPage";
 import automationData from "../automation.json";
 import machineData from "../machines.json";
 
@@ -12,23 +17,15 @@ const AutomationDetailPage = () => {
   const [imageErrors, setImageErrors] = useState({});
 
   const product = automationData.products.find((p) => p.slug === slug);
+  useDocumentTitle(product ? product.name : "System Not Found");
 
   if (!product) {
     return (
-      <section style={{
-        padding: "200px clamp(24px, 5vw, 80px) 100px",
-        textAlign: "center",
-        maxWidth: 600,
-        margin: "0 auto",
-      }}>
-        <h1 style={{ fontSize: 48, fontWeight: 800, marginBottom: 16 }}>System Not Found</h1>
-        <p style={{ color: t.textSecondary, fontSize: 16, marginBottom: 32 }}>
-          The automation system you're looking for doesn't exist or may have been removed.
-        </p>
-        <Link to="/automation" className="cta-primary">
-          ← Back to Automation
-        </Link>
-      </section>
+      <NotFoundPage
+        title="System not found"
+        message="The automation system you're looking for doesn't exist or may have been removed."
+        backLink={{ label: "Back to Automation", to: "/automation" }}
+      />
     );
   }
 
@@ -69,23 +66,14 @@ const AutomationDetailPage = () => {
         margin: "0 auto",
       }}>
         {/* Breadcrumb */}
-        <nav style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          marginBottom: 40,
-          fontSize: 13,
-          fontFamily: "'Space Mono', monospace",
-          animation: "fadeUp 0.6s ease-out 0.1s both",
-        }}>
-          <Link to="/automation" style={{ color: t.textTertiary, textDecoration: "none" }}>
-            Automation
-          </Link>
-          <span style={{ color: t.textTertiary }}>→</span>
-          <Link to={`/automation?category=${productCategories[0]}`} style={{ color: t.textTertiary, textDecoration: "none" }}>{category?.label}</Link>
-          <span style={{ color: t.textTertiary }}>→</span>
-          <span style={{ color: "#C12033" }}>{product.name}</span>
-        </nav>
+        <Breadcrumbs
+          items={[
+            { label: "Automation", to: "/automation" },
+            ...(category ? [{ label: category.label, to: `/automation?category=${productCategories[0]}` }] : []),
+            { label: product.name },
+          ]}
+          style={{ marginBottom: 40, animation: "fadeUp 0.6s ease-out 0.1s both" }}
+        />
 
         {/* Hero */}
         <div style={{
@@ -265,7 +253,7 @@ const AutomationDetailPage = () => {
             {/* CTA */}
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link to="/contact" className="cta-primary">
-                Request a Quote →
+                Request a Quote <LuArrowRight size={18} />
               </Link>
               <Link to="/contact" className="cta-outline">
                 Ask a Specialist
@@ -338,7 +326,7 @@ const AutomationDetailPage = () => {
         }}>
           <div style={{
             display: "grid",
-            gridTemplateColumns: product.details.length === 1 ? "1fr" : "repeat(auto-fill, minmax(340px, 1fr))",
+            gridTemplateColumns: product.details.length === 1 ? "1fr" : "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
             gap: 20,
           }}>
             {product.details.map((section, si) => (
@@ -477,10 +465,10 @@ const AutomationDetailPage = () => {
                       }}>
                         {group.label}
                       </div>
-                      <div style={{
+                      <div className="table-scroll" style={{
                         borderRadius: 12,
                         border: `1px solid ${t.borderPrimary}`,
-                        overflow: "hidden",
+                        "--cols": section.table.headers.length,
                       }}>
                         <div style={{
                           display: "grid",
@@ -527,10 +515,10 @@ const AutomationDetailPage = () => {
                     </div>
                   ))
                 ) : (
-                  <div style={{
+                  <div className="table-scroll" style={{
                     borderRadius: 12,
                     border: `1px solid ${t.borderPrimary}`,
-                    overflow: "hidden",
+                    "--cols": section.table.headers.length,
                   }}>
                     <div style={{
                       display: "grid",
@@ -721,7 +709,7 @@ const AutomationDetailPage = () => {
                 {isGridLayout ? (
                   <div style={{
                     display: "grid",
-                    gridTemplateColumns: `repeat(auto-fill, minmax(220px, 1fr))`,
+                    gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, 220px), 1fr))`,
                     gap: 20,
                   }}>
                     {block.items.filter(s => !s.groupDescription).map((section, si) => (
@@ -782,7 +770,7 @@ const AutomationDetailPage = () => {
                     {textOnlyItems.length > 0 && (
                       <div style={{
                         display: "grid",
-                        gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))",
                         gap: 20,
                         marginTop: richItems.length > 0 ? "clamp(40px, 6vw, 56px)" : 0,
                       }}>
@@ -851,10 +839,10 @@ const AutomationDetailPage = () => {
                       }}>
                         {group.label}
                       </div>
-                      <div style={{
+                      <div className="table-scroll" style={{
                         borderRadius: 12,
                         border: `1px solid ${t.borderPrimary}`,
-                        overflow: "hidden",
+                        "--cols": section.table.headers.length,
                       }}>
                         <div style={{
                           display: "grid",
@@ -901,10 +889,10 @@ const AutomationDetailPage = () => {
                     </div>
                   ))
                 ) : (
-                  <div style={{
+                  <div className="table-scroll" style={{
                     borderRadius: 12,
                     border: `1px solid ${t.borderPrimary}`,
-                    overflow: "hidden",
+                    "--cols": section.table.headers.length,
                   }}>
                     <div style={{
                       display: "grid",
@@ -1066,7 +1054,7 @@ const AutomationDetailPage = () => {
 
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
             gap: 16,
           }}>
             {related.map((rel) => (
@@ -1126,6 +1114,13 @@ const AutomationDetailPage = () => {
           </div>
         </section>
       )}
+      <CTABand
+        eyebrow="Automate Your Shop"
+        title={<>Interested in the <span style={{ color: "#E8475A" }}>{product.name}?</span></>}
+        description="Our automation specialists will help you size the system, plan the cell layout, and integrate it with your machines."
+        primary={{ label: "Request a Quote", to: "/contact?interest=automation" }}
+        secondary={{ label: "All Automation", to: "/automation" }}
+      />
     </>
   );
 };

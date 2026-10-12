@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { LuArrowRight } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import PageHero from "../components/PageHero";
+import CTABand from "../components/CTABand";
 import machineData from "../machines.json";
 
 const MachinesCategoryLandingPage = ({ isVisible }) => {
+  useDocumentTitle("Machines");
   const { t } = useTheme();
   const [hoveredCategory, setHoveredCategory] = useState(null);
 
@@ -16,30 +21,29 @@ const MachinesCategoryLandingPage = ({ isVisible }) => {
   });
 
   return (
-    <section id="machine-categories" data-animate style={{
-      padding: "140px clamp(24px, 5vw, 80px) clamp(80px, 10vw, 140px)",
-      maxWidth: 1600,
-      margin: "0 auto",
-    }}>
-      <div style={{
-        opacity: isVisible("machine-categories") ? 1 : 0,
-        transform: isVisible("machine-categories") ? "translateY(0)" : "translateY(40px)",
-        transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-      }}>
-        <div className="section-label">Our Inventory</div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 24, marginBottom: 48 }}>
-          <h2 style={{ fontSize: "clamp(34px, 5vw, 56px)", fontWeight: 800, letterSpacing: -2, lineHeight: 1.1 }}>
-            CNC Machine<br />
-            <span style={{ color: "#C12033" }}>Categories</span>
-          </h2>
-          <p style={{ color: t.textTertiary, maxWidth: 440, fontSize: 16, lineHeight: 1.7 }}>
-            Browse our full lineup by category — from multi-tasking powerhouses to precision turning centers and laser cutting systems.
-          </p>
-        </div>
+    <>
+      <PageHero
+        breadcrumbs={[{ label: "Machines" }]}
+        eyebrow="Our Inventory"
+        title={<>CNC Machine <span className="red-accent">Categories</span></>}
+        description="Browse our full lineup by category — from multi-tasking powerhouses to precision turning centers and laser cutting systems."
+        actions={
+          <>
+            <Link to="/machines/inventory" className="cta-primary">View Full Inventory <LuArrowRight size={18} /></Link>
+            <Link to="/contact" className="cta-outline">Request a Quote</Link>
+          </>
+        }
+      />
 
-        <div className="category-grid" style={{ marginBottom: 48 }}>
+      <section id="machine-categories" data-animate style={{ padding: "clamp(64px, 8vw, 104px) 0 0" }}>
+        <div className="container category-grid" style={{
+          opacity: isVisible("machine-categories") ? 1 : 0,
+          transform: isVisible("machine-categories") ? "translateY(0)" : "translateY(40px)",
+          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        }}>
           {categories.map((cat, i) => {
             const count = machineData.machines.filter((m) => m.category === cat.id).length;
+            const hovered = hoveredCategory === i;
             return (
               <Link
                 to={`/machines/category/${cat.id}`}
@@ -51,19 +55,15 @@ const MachinesCategoryLandingPage = ({ isVisible }) => {
                   textDecoration: "none",
                   color: "inherit",
                   position: "relative",
-                  borderRadius: 16,
-                  border: `1px solid ${hoveredCategory === i ? "rgba(193,32,51,0.3)" : t.borderPrimary}`,
+                  borderRadius: 18,
+                  border: `1px solid ${hovered ? t.accentBorder : t.borderPrimary}`,
                   background: t.bgCard,
                   overflow: "hidden",
                   display: "flex",
                   flexDirection: "column",
                   transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-                  transform: hoveredCategory === i ? "translateY(-6px)" : "translateY(0)",
-                  boxShadow: hoveredCategory === i
-                    ? "0 12px 40px rgba(193,32,51,0.12), 0 4px 12px rgba(0,0,0,0.08)"
-                    : "0 2px 8px rgba(0,0,0,0.04)",
-                  opacity: isVisible("machine-categories") ? 1 : 0,
-                  animationDelay: `${i * 0.08}s`,
+                  transform: hovered ? "translateY(-6px)" : "translateY(0)",
+                  boxShadow: hovered ? t.shadowCardHover : t.shadowCard,
                 }}
               >
                 {/* Top accent line */}
@@ -74,98 +74,85 @@ const MachinesCategoryLandingPage = ({ isVisible }) => {
                   right: 0,
                   height: 3,
                   background: "linear-gradient(90deg, #C12033, #E8475A)",
-                  opacity: hoveredCategory === i ? 1 : 0,
+                  opacity: hovered ? 1 : 0,
                   transition: "opacity 0.3s",
                 }} />
 
                 {/* Machine image area */}
                 <div style={{
-                  height: 160,
+                  height: 180,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  padding: "24px 20px 8px",
-                  position: "relative",
+                  padding: "28px 20px 8px",
+                  background: `radial-gradient(circle at 50% 85%, ${hovered ? t.accentSoft : t.bgSection}, transparent 70%)`,
+                  transition: "all 0.4s",
                 }}>
-                  <div style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: `radial-gradient(circle at 50% 80%, rgba(193,32,51,${hoveredCategory === i ? "0.06" : "0.02"}), transparent 70%)`,
-                    transition: "all 0.4s",
-                  }} />
                   <img
                     src={categoryImages[cat.id]}
                     alt={cat.label}
+                    loading="lazy"
                     style={{
-                      maxHeight: 130,
+                      maxHeight: 140,
                       maxWidth: "90%",
                       objectFit: "contain",
                       transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
-                      transform: hoveredCategory === i ? "scale(1.1)" : "scale(1)",
-                      filter: hoveredCategory === i ? "drop-shadow(0 8px 16px rgba(0,0,0,0.15))" : "none",
+                      transform: hovered ? "scale(1.08)" : "scale(1)",
+                      filter: hovered ? "drop-shadow(0 8px 16px rgba(0,0,0,0.15))" : "none",
                     }}
                   />
                 </div>
 
                 {/* Content */}
-                <div style={{ padding: "8px 24px 22px", flex: 1, display: "flex", flexDirection: "column" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-                    <h3 style={{ fontSize: 20, fontWeight: 700, letterSpacing: -0.3, margin: 0 }}>
+                <div style={{ padding: "12px 24px 24px", flex: 1, display: "flex", flexDirection: "column" }}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
+                    <h2 style={{ fontSize: 20, fontWeight: 700, letterSpacing: -0.3, margin: 0 }}>
                       {cat.label}
-                    </h3>
+                    </h2>
                     <span style={{
                       fontSize: 11,
                       fontFamily: "'Space Mono', monospace",
                       color: "#C12033",
-                      background: "rgba(193,32,51,0.08)",
+                      background: t.accentSoft,
                       padding: "3px 10px",
                       borderRadius: 20,
-                      fontWeight: 600,
+                      fontWeight: 700,
                       whiteSpace: "nowrap",
                     }}>
-                      {count} {count === 1 ? "series" : "series"}
+                      {count} series
                     </span>
                   </div>
-                  <p style={{
-                    fontSize: 14,
-                    color: t.textTertiary,
-                    lineHeight: 1.6,
-                    margin: 0,
-                    flex: 1,
-                  }}>
+                  <p style={{ fontSize: 14, color: t.textTertiary, lineHeight: 1.6, margin: 0, flex: 1 }}>
                     {cat.description}
                   </p>
                   <div style={{
                     display: "flex",
                     alignItems: "center",
                     gap: 6,
-                    marginTop: 14,
-                    fontSize: 13,
+                    marginTop: 16,
+                    fontSize: 14,
                     fontWeight: 600,
-                    color: hoveredCategory === i ? "#C12033" : t.textTertiary,
+                    color: hovered ? "#C12033" : t.textSecondary,
                     transition: "color 0.3s",
                   }}>
                     Explore category
-                    <span style={{
-                      transition: "transform 0.3s",
-                      transform: hoveredCategory === i ? "translateX(4px)" : "translateX(0)",
-                      fontSize: 16,
-                    }}>→</span>
+                    <LuArrowRight size={16} style={{ transition: "transform 0.3s", transform: hovered ? "translateX(4px)" : "none" }} />
                   </div>
                 </div>
               </Link>
             );
           })}
         </div>
+      </section>
 
-        <div style={{ textAlign: "center" }}>
-          <Link to="/machines/inventory" className="cta-outline" style={{ padding: "14px 32px", fontSize: 14 }}>
-            View Full Inventory
-            <span style={{ fontSize: 16 }}>→</span>
-          </Link>
-        </div>
-      </div>
-    </section>
+      <CTABand
+        eyebrow="Need Guidance?"
+        title={<>Not sure which machine <span style={{ color: "#E8475A" }}>fits your work?</span></>}
+        description="Share your parts, materials, and volumes — our application engineers will recommend the right configuration."
+        primary={{ label: "Talk to an Engineer", to: "/contact" }}
+        secondary={{ label: "View Full Inventory", to: "/machines/inventory" }}
+      />
+    </>
   );
 };
 

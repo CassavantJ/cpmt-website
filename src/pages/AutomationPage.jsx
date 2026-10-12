@@ -1,10 +1,15 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { LuArrowRight } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import PageHero from "../components/PageHero";
+import CTABand from "../components/CTABand";
 import automationData from "../automation.json";
 import machineData from "../machines.json";
 
 const AutomationPage = ({ isVisible }) => {
+  useDocumentTitle("Automation");
   const { isDark, t } = useTheme();
   const manufacturers = machineData.manufacturers || {};
   const [hoveredCard, setHoveredCard] = useState(null);
@@ -27,55 +32,39 @@ const AutomationPage = ({ isVisible }) => {
 
   return (
     <>
-      {/* Hero Section */}
-      <section id="automation-hero" data-animate style={{
-        padding: "140px clamp(24px, 5vw, 80px) 80px",
-        maxWidth: 1600,
-        margin: "0 auto",
-      }}>
-        <div style={{
-          opacity: isVisible("automation-hero") ? 1 : 0,
-          transform: isVisible("automation-hero") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <div className="section-label">Manufacturing Automation</div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 24, marginBottom: 0 }}>
-            <h1 style={{ fontSize: "clamp(34px, 5vw, 56px)", fontWeight: 800, letterSpacing: -2, lineHeight: 1.1, margin: 0 }}>
-              Automation<br />
-              <span style={{ color: "#C12033" }}>Systems</span>
-            </h1>
-            <p style={{ color: t.textTertiary, maxWidth: 480, fontSize: 16, lineHeight: 1.7, margin: 0 }}>
-              From compact collaborative robots to full-scale flexible manufacturing systems — purpose-built automation designed to integrate seamlessly with Mazak CNC machine tools.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        breadcrumbs={[{ label: "Automation" }]}
+        eyebrow="Manufacturing Automation"
+        title={<>Automation <span className="red-accent">Systems</span></>}
+        description="From compact collaborative robots to full-scale flexible manufacturing systems — purpose-built automation designed to integrate seamlessly with Mazak CNC machine tools."
+        actions={<Link to="/contact?interest=automation" className="cta-primary">Talk to an Automation Specialist <LuArrowRight size={18} /></Link>}
+      />
 
       {/* Category Tabs */}
-      <section id="automation-tabs" data-animate style={{
-        padding: "0 clamp(24px, 5vw, 80px)",
-        maxWidth: 1600,
-        margin: "0 auto",
-      }}>
+      <section id="automation-tabs" data-animate className="container" style={{ paddingTop: "clamp(40px, 5vw, 64px)" }}>
         <div style={{
           opacity: isVisible("automation-tabs") ? 1 : 0,
           transform: isVisible("automation-tabs") ? "translateY(0)" : "translateY(20px)",
           transition: "all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s",
         }}>
-          <div className="automation-tabs" style={{
+          <div className="automation-tabs" role="tablist" aria-label="Automation categories" style={{
             display: "flex",
-            gap: 8,
-            flexWrap: "wrap",
+            gap: 4,
+            overflowX: "auto",
             borderBottom: `1px solid ${t.borderPrimary}`,
             paddingBottom: 0,
           }}>
             {categories.map((cat) => (
               <button
                 key={cat.id}
-                onClick={() => { setActiveCategory(cat.id); setHoveredCard(null); }}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === cat.id}
+                onClick={() => { setActiveCategory(cat.id); setSearchParams({ category: cat.id }, { replace: true }); setHoveredCard(null); }}
                 style={{
-                  padding: "12px 20px",
-                  fontSize: 14,
+                  padding: "14px 20px",
+                  fontSize: 15,
+                  fontFamily: "'Outfit', sans-serif",
                   fontWeight: activeCategory === cat.id ? 700 : 500,
                   color: activeCategory === cat.id ? "#C12033" : t.textSecondary,
                   background: "none",
@@ -95,11 +84,7 @@ const AutomationPage = ({ isVisible }) => {
       </section>
 
       {/* Products Grid */}
-      <section id="automation-products" data-animate style={{
-        padding: "48px clamp(24px, 5vw, 80px) clamp(80px, 10vw, 140px)",
-        maxWidth: 1600,
-        margin: "0 auto",
-      }}>
+      <section id="automation-products" data-animate className="container" style={{ paddingTop: 40 }}>
         <div style={{
           opacity: isVisible("automation-products") ? 1 : 0,
           transform: isVisible("automation-products") ? "translateY(0)" : "translateY(40px)",
@@ -111,7 +96,7 @@ const AutomationPage = ({ isVisible }) => {
 
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
             gap: 20,
           }}>
             {currentProducts.map((product, i) => {
@@ -126,17 +111,15 @@ const AutomationPage = ({ isVisible }) => {
                     textDecoration: "none",
                     color: "inherit",
                     position: "relative",
-                    borderRadius: 16,
-                    border: `1px solid ${hoveredCard === cardKey ? "rgba(193,32,51,0.3)" : t.borderPrimary}`,
+                    borderRadius: 18,
+                    border: `1px solid ${hoveredCard === cardKey ? t.accentBorder : t.borderPrimary}`,
                     background: t.bgCard,
                     overflow: "hidden",
                     display: "flex",
                     flexDirection: "column",
                     transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
                     transform: hoveredCard === cardKey ? "translateY(-6px)" : "translateY(0)",
-                    boxShadow: hoveredCard === cardKey
-                      ? "0 12px 40px rgba(193,32,51,0.12), 0 4px 12px rgba(0,0,0,0.08)"
-                      : "0 2px 8px rgba(0,0,0,0.04)",
+                    boxShadow: hoveredCard === cardKey ? t.shadowCardHover : t.shadowCard,
                   }}
                 >
                   {/* Top accent line */}
@@ -270,44 +253,13 @@ const AutomationPage = ({ isVisible }) => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section id="automation-cta" data-animate style={{
-        padding: "0 clamp(24px, 5vw, 80px) clamp(80px, 10vw, 140px)",
-        maxWidth: 1600,
-        margin: "0 auto",
-      }}>
-        <div style={{
-          background: isDark ? "rgba(193,32,51,0.08)" : "rgba(193,32,51,0.04)",
-          border: "1px solid rgba(193,32,51,0.15)",
-          borderRadius: 20,
-          padding: "60px 48px",
-          textAlign: "center",
-          opacity: isVisible("automation-cta") ? 1 : 0,
-          transform: isVisible("automation-cta") ? "translateY(0)" : "translateY(30px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <h2 style={{ fontSize: "clamp(24px, 4vw, 36px)", fontWeight: 800, letterSpacing: -1, marginBottom: 16 }}>
-            Ready to Automate Your <span style={{ color: "#C12033" }}>Production</span>?
-          </h2>
-          <p style={{
-            color: t.textTertiary,
-            maxWidth: 520,
-            margin: "0 auto 32px",
-            fontSize: 16,
-            lineHeight: 1.7,
-          }}>
-            Our automation specialists will assess your current workflow and design a solution tailored to your production goals.
-          </p>
-          <Link to="/contact" className="cta-primary" style={{
-            padding: "14px 36px",
-            fontSize: 14,
-            textDecoration: "none",
-          }}>
-            Contact Our Team
-            <span style={{ fontSize: 16, marginLeft: 8 }}>→</span>
-          </Link>
-        </div>
-      </section>
+      <CTABand
+        eyebrow="Automate Your Shop"
+        title={<>Ready to Automate Your <span style={{ color: "#E8475A" }}>Production?</span></>}
+        description="Our automation specialists will assess your current workflow and design a solution tailored to your production goals."
+        primary={{ label: "Contact Our Team", to: "/contact?interest=automation" }}
+        secondary={{ label: "View Machines", to: "/machines" }}
+      />
     </>
   );
 };

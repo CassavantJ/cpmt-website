@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { LuArrowRight } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import Breadcrumbs from "../components/Breadcrumbs";
+import CTABand from "../components/CTABand";
+import NotFoundPage from "./NotFoundPage";
 import machineData from "../machines.json";
 
 const MachineDetailPage = () => {
@@ -14,23 +19,15 @@ const MachineDetailPage = () => {
   const machine = machineData.machines.find(
     (m) => m.slug === slug && m.manufacturer.toLowerCase() === manufacturer
   );
+  useDocumentTitle(machine ? machine.name : "Machine Not Found");
 
   if (!machine) {
     return (
-      <section style={{
-        padding: "200px clamp(24px, 5vw, 80px) 100px",
-        textAlign: "center",
-        maxWidth: 600,
-        margin: "0 auto",
-      }}>
-        <h1 style={{ fontSize: 48, fontWeight: 800, marginBottom: 16 }}>Machine Not Found</h1>
-        <p style={{ color: t.textSecondary, fontSize: 16, marginBottom: 32 }}>
-          The machine you're looking for doesn't exist or may have been removed.
-        </p>
-        <Link to="/machines" className="cta-primary">
-          ← Back to All Machines
-        </Link>
-      </section>
+      <NotFoundPage
+        title="Machine not found"
+        message="The machine you're looking for doesn't exist or may have been removed."
+        backLink={{ label: "Back to All Machines", to: "/machines" }}
+      />
     );
   }
 
@@ -89,26 +86,10 @@ const MachineDetailPage = () => {
         maxWidth: 1600,
         margin: "0 auto",
       }}>
-        {/* Breadcrumb */}
-        <nav style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          marginBottom: 40,
-          fontSize: 13,
-          fontFamily: "'Space Mono', monospace",
-          animation: "fadeUp 0.6s ease-out 0.1s both",
-        }}>
-          <Link to="/machines" style={{ color: t.textTertiary, textDecoration: "none" }}>
-            Machines
-          </Link>
-          <span style={{ color: t.textTertiary }}>→</span>
-          <Link to={categoryLink} style={{ color: t.textTertiary, textDecoration: "none" }}>
-            {categoryLabel}
-          </Link>
-          <span style={{ color: t.textTertiary }}>→</span>
-          <span style={{ color: "#C12033" }}>{machine.name}</span>
-        </nav>
+        <Breadcrumbs
+          items={[{ label: "Machines", to: "/machines" }, { label: categoryLabel, to: categoryLink }, { label: machine.name }]}
+          style={{ marginBottom: 40, animation: "fadeUp 0.6s ease-out 0.1s both" }}
+        />
 
         {/* Hero layout */}
         <div style={{
@@ -237,7 +218,7 @@ const MachineDetailPage = () => {
             {/* CTA buttons */}
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link to="/contact" className="cta-primary">
-                Request a Quote →
+                Request a Quote <LuArrowRight size={18} />
               </Link>
               <Link to="/contact" className="cta-outline">
                 Ask an Engineer
@@ -408,10 +389,10 @@ const MachineDetailPage = () => {
                 const startOffset = offset;
                 offset += group.count;
                 return (
-                  <div key={gi} style={{
+                  <div key={gi} className="table-scroll" style={{
                     borderRadius: 12,
                     border: `1px solid ${t.borderPrimary}`,
-                    overflow: "hidden",
+                    "--cols": specColumns.length + 1,
                     marginBottom: gi < groups.length - 1 ? 20 : 0,
                   }}>
                     {renderHeader(group.label)}
@@ -424,10 +405,10 @@ const MachineDetailPage = () => {
             }
 
             return (
-              <div style={{
+              <div className="table-scroll" style={{
                 borderRadius: 12,
                 border: `1px solid ${t.borderPrimary}`,
-                overflow: "hidden",
+                "--cols": specColumns.length + 1,
               }}>
                 {renderHeader()}
                 {variants.map((variant, vi) =>
@@ -572,7 +553,7 @@ const MachineDetailPage = () => {
 
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
             gap: 20,
           }}>
             {related.map((rel) => (
@@ -648,47 +629,13 @@ const MachineDetailPage = () => {
         </section>
       )}
 
-      {/* ==================== BOTTOM CTA ==================== */}
-      <section style={{
-        padding: "clamp(80px, 10vw, 120px) clamp(24px, 5vw, 80px)",
-        background: t.ctaGradient,
-      }}>
-        <div style={{
-          maxWidth: 800,
-          margin: "0 auto",
-          textAlign: "center",
-        }}>
-          <div className="section-label">
-            Get Started
-          </div>
-          <h2 style={{
-            fontSize: "clamp(26px, 4vw, 44px)",
-            fontWeight: 800,
-            letterSpacing: -1,
-            marginBottom: 16,
-          }}>
-            Ready to add a {machine.name} to your{" "}
-            <span style={{ color: "#C12033" }}>shop?</span>
-          </h2>
-          <p style={{
-            fontSize: 17,
-            color: t.textSecondary,
-            lineHeight: 1.7,
-            maxWidth: 560,
-            margin: "0 auto 32px",
-          }}>
-            Our team can help you configure the right machine, tooling, and automation for your application.
-          </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link to="/contact" className="cta-primary">
-              Get a Quote →
-            </Link>
-            <Link to="/machines" className="cta-outline">
-              View All Machines
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTABand
+        eyebrow="Get Started"
+        title={<>Ready to add a {machine.name} to your <span style={{ color: "#E8475A" }}>shop?</span></>}
+        description="Our team can help you configure the right machine, tooling, and automation for your application."
+        primary={{ label: "Get a Quote", to: "/contact?interest=new-machine" }}
+        secondary={{ label: "View All Machines", to: "/machines" }}
+      />
 
       {/* ==================== SPEC MODAL ==================== */}
       {selectedModel !== null && variants && variants[selectedModel] && (() => {
@@ -939,7 +886,7 @@ const MachineDetailPage = () => {
                   className="cta-primary"
                   style={{ flex: 1, textAlign: "center", fontSize: 13, padding: "10px 16px" }}
                 >
-                  Request a Quote →
+                  Request a Quote <LuArrowRight size={18} />
                 </Link>
                 <button
                   onClick={() => setSelectedModel(null)}

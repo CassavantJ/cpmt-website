@@ -15,6 +15,7 @@ import MachinesCategoryLandingPage from './pages/MachinesCategoryLandingPage'
 import AutomationPage from './pages/AutomationPage'
 import AutomationDetailPage from './pages/AutomationDetailPage'
 import LineCardPage from './pages/LineCardPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
             <Route path="/about" element={<AboutPage isVisible={isVisible} />} />
             <Route path="/contact" element={<ContactPage isVisible={isVisible} />} />
             <Route path="/line-card" element={<LineCardPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         )}
       </Layout>

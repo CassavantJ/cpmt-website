@@ -20,6 +20,9 @@ export const ThemeProvider = ({ children }) => {
       navBgScroll: 'rgba(9,9,11,0.9)', mobileBg: '#09090BF0', scrollTrack: '#09090B',
       heroGrid: 'rgba(193,32,51,0.06)',
       ctaGradient: 'linear-gradient(to bottom, transparent 0%, rgba(193,32,51,0.08) 40%, rgba(193,32,51,0.08) 60%, #0C0C0F 100%)',
+      accentSoft: 'rgba(232,71,90,0.12)', accentBorder: 'rgba(232,71,90,0.35)',
+      shadowCard: '0 1px 2px rgba(0,0,0,0.4)', shadowCardHover: '0 16px 40px rgba(0,0,0,0.45)',
+      panelBg: '#141418', panelBorder: '#26262B',
       logo: '/images/CPMTLogoLight.svg',
     },
     light: {
@@ -29,6 +32,9 @@ export const ThemeProvider = ({ children }) => {
       navBgScroll: 'rgba(255,255,255,0.9)', mobileBg: '#FFFFFFE8', scrollTrack: '#FFFFFF',
       heroGrid: 'rgba(193,32,51,0.03)',
       ctaGradient: 'linear-gradient(to bottom, transparent 0%, rgba(193,32,51,0.05) 40%, rgba(193,32,51,0.05) 60%, #F4F4F5 100%)',
+      accentSoft: 'rgba(193,32,51,0.07)', accentBorder: 'rgba(193,32,51,0.28)',
+      shadowCard: '0 1px 2px rgba(9,9,11,0.05)', shadowCardHover: '0 16px 40px rgba(9,9,11,0.10)',
+      panelBg: '#0E0E11', panelBorder: '#0E0E11',
       logo: '/images/CPMTLogoDark.svg',
     },
   };

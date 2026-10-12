@@ -1,29 +1,35 @@
 import { Link } from "react-router-dom";
+import { LuArrowRight, LuTarget, LuUsers, LuAward, LuLightbulb, LuCircleCheck, LuMapPin } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import PageHero from "../components/PageHero";
+import SectionHeader from "../components/SectionHeader";
+import CTABand from "../components/CTABand";
 
 const AboutPage = ({ isVisible }) => {
+  useDocumentTitle("About Us");
   const { t } = useTheme();
 
   const values = [
     {
+      icon: LuTarget,
       title: "Precision First",
       description: "Every machine we sell, every solution we engineer, and every service call we make is driven by an unwavering commitment to precision and quality.",
-      color: "#C12033",
     },
     {
+      icon: LuUsers,
       title: "Customer Partnership",
       description: "We don't just sell machines — we build lasting partnerships. Your success on the shop floor is our success, and we're with you every step of the way.",
-      color: "#1A6CFF",
     },
     {
+      icon: LuAward,
       title: "Technical Excellence",
       description: "Our factory-trained engineers and technicians bring deep expertise to every project, from initial consultation through installation and ongoing support.",
-      color: "#00C47D",
     },
     {
+      icon: LuLightbulb,
       title: "Continuous Innovation",
       description: "Manufacturing never stands still, and neither do we. We stay ahead of industry trends to bring you the latest in CNC technology and automation.",
-      color: "#FF8A00",
     },
   ];
 
@@ -45,263 +51,153 @@ const AboutPage = ({ isVisible }) => {
     { label: "GSA Contract Holder", desc: "Approved GSA contractor, making it easy for federal and government agencies to purchase Mazak CNC equipment and services." },
   ];
 
+  const missionStats = [
+    { value: "100%", label: "Mazak Authorized" },
+    { value: "WBE", label: "Woman-Owned Business" },
+    { value: "24/7", label: "Service Support" },
+    { value: "Expert", label: "Application Engineering" },
+  ];
+
+  const territories = [
+    { region: "Arizona", detail: "Statewide" },
+    { region: "New Mexico", detail: "Statewide" },
+    { region: "Southern California", detail: "Regional" },
+    { region: "Clark County, NV", detail: "Las Vegas metro area" },
+    { region: "El Paso, TX", detail: "El Paso County" },
+  ];
+
+  const reveal = (id, delay = 0) => ({
+    opacity: isVisible(id) ? 1 : 0,
+    transform: isVisible(id) ? "translateY(0)" : "translateY(32px)",
+    transition: `all 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+  });
+
   return (
     <>
-      {/* ==================== HERO ==================== */}
-      <section style={{
-        padding: "160px clamp(24px, 5vw, 80px) clamp(60px, 8vw, 100px)",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        <div style={{
-          position: "absolute",
-          top: "15%",
-          right: "20%",
-          width: 500,
-          height: 500,
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(193,32,51,0.08), transparent 70%)",
-          pointerEvents: "none",
-        }} />
-
-        <div style={{ maxWidth: 900, margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 }}>
-          <div className="section-label" style={{ animation: "fadeUp 0.8s ease-out 0.2s both" }}>
-            About Us
-          </div>
-          <h1 style={{
-            fontSize: "clamp(38px, 6vw, 68px)",
-            fontWeight: 900,
-            letterSpacing: -2,
-            lineHeight: 1.1,
-            marginBottom: 20,
-            animation: "fadeUp 0.8s ease-out 0.4s both",
-          }}>
-            Your Partner in{" "}
-            <span style={{
-              background: "linear-gradient(135deg, #C12033, #E8475A)",
-              backgroundClip: "text",
-              WebkitBackgroundClip: "text",
-              color: "transparent",
-              WebkitTextFillColor: "transparent",
-            }}>
-              Precision Manufacturing
-            </span>
-          </h1>
-          <p style={{
-            fontSize: "clamp(16px, 2vw, 20px)",
-            color: t.textSecondary,
-            lineHeight: 1.7,
-            maxWidth: 620,
-            margin: "0 auto 36px",
-            animation: "fadeUp 0.8s ease-out 0.6s both",
-          }}>
-            Cassavant Precision Machine Tools is a woman-owned, authorized Mazak distributor — delivering world-class CNC machines, engineering expertise, and dedicated service to manufacturers who demand the best.
-          </p>
-          <div style={{
-            display: "flex",
-            gap: 12,
-            justifyContent: "center",
-            flexWrap: "wrap",
-            animation: "fadeUp 0.8s ease-out 0.8s both",
-          }}>
-            <Link to="/contact" className="cta-primary">
-              Get in Touch →
-            </Link>
-            <Link to="/machines" className="cta-outline">
-              Explore Machines
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        breadcrumbs={[{ label: "About Us" }]}
+        eyebrow="About Us"
+        title={<>Your Partner in <span className="red-accent">Precision Manufacturing</span></>}
+        description="Cassavant Precision Machine Tools is a woman-owned, authorized Mazak distributor — delivering world-class CNC machines, engineering expertise, and dedicated service to manufacturers who demand the best."
+        actions={
+          <>
+            <Link to="/contact" className="cta-primary">Get in Touch <LuArrowRight size={18} /></Link>
+            <Link to="/machines" className="cta-outline">Explore Machines</Link>
+          </>
+        }
+      />
 
       {/* ==================== MISSION ==================== */}
-      <section id="mission" data-animate style={{
-        padding: "clamp(60px, 8vw, 100px) clamp(24px, 5vw, 80px)",
-        background: t.bgSection,
-      }}>
-        <div style={{
-          maxWidth: 1600,
-          margin: "0 auto",
-          opacity: isVisible("mission") ? 1 : 0,
-          transform: isVisible("mission") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+      <section id="mission" data-animate style={{ padding: "clamp(64px, 8vw, 112px) 0" }}>
+        <div className="container" style={{
+          display: "flex",
+          gap: "clamp(40px, 6vw, 88px)",
+          alignItems: "center",
+          flexWrap: "wrap",
+          ...reveal("mission"),
         }}>
-          <div style={{
-            display: "flex",
-            gap: "clamp(40px, 6vw, 80px)",
-            alignItems: "flex-start",
-            flexWrap: "wrap",
-          }}>
-            <div style={{ flex: "1 1 400px" }}>
-              <div className="section-label">Our Mission</div>
-              <h2 style={{
-                fontSize: "clamp(30px, 4vw, 48px)",
-                fontWeight: 800,
-                letterSpacing: -1.5,
-                lineHeight: 1.15,
-                marginBottom: 20,
-              }}>
-                Empowering Manufacturers to{" "}
-                <span style={{ color: "#C12033" }}>Build Better</span>
-              </h2>
-              <p style={{
-                fontSize: 17,
-                color: t.textSecondary,
-                lineHeight: 1.8,
-                marginBottom: 20,
-              }}>
-                At Cassavant Precision Machine Tools, we believe that exceptional manufacturing starts with the right partner. We go beyond selling machines — we deliver complete solutions that help your shop run faster, cut more accurately, and grow more profitably.
-              </p>
-              <p style={{
-                fontSize: 17,
-                color: t.textSecondary,
-                lineHeight: 1.8,
-              }}>
-                As a woman-owned business and authorized Mazak distributor, we bring the full power of Mazak's world-leading CNC technology to your shop floor, backed by our own team of factory-trained engineers and technicians who understand the demands of modern manufacturing.
-              </p>
-            </div>
-
-            <div style={{
-              flex: "1 1 320px",
-              display: "grid",
-              gridTemplateColumns: "repeat(2, 1fr)",
-              gap: 20,
-            }}>
-              {[
-                { value: "100%", label: "Mazak Authorized" },
-                { value: "WBE", label: "Woman-Owned Business" },
-                { value: "24/7", label: "Service Support" },
-                { value: "Expert", label: "Application Engineering" },
-              ].map((stat) => (
-                <div key={stat.label} style={{
-                  padding: "24px 20px",
-                  borderRadius: 14,
-                  border: `1px solid ${t.borderPrimary}`,
-                  background: t.bgCard,
-                  textAlign: "center",
-                }}>
-                  <div style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: 24,
-                    fontWeight: 700,
-                    color: "#C12033",
-                    marginBottom: 6,
-                  }}>
-                    {stat.value}
-                  </div>
-                  <div style={{
-                    fontSize: 12,
-                    color: t.textTertiary,
-                    fontFamily: "'Space Mono', monospace",
-                    letterSpacing: 1,
-                    textTransform: "uppercase",
-                  }}>
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== VALUES ==================== */}
-      <section id="values" data-animate style={{
-        padding: "clamp(60px, 8vw, 100px) clamp(24px, 5vw, 80px)",
-        maxWidth: 1600,
-        margin: "0 auto",
-      }}>
-        <div style={{
-          opacity: isVisible("values") ? 1 : 0,
-          transform: isVisible("values") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <div className="section-label">What Drives Us</div>
-            <h2 style={{
-              fontSize: "clamp(30px, 4vw, 48px)",
-              fontWeight: 800,
-              letterSpacing: -1.5,
-            }}>
-              Our <span style={{ color: "#C12033" }}>Values</span>
+          <div style={{ flex: "1 1 440px" }}>
+            <div className="section-label">Our Mission</div>
+            <h2 className="section-title" style={{ marginBottom: 24 }}>
+              Empowering Manufacturers to <span className="red-accent">Build Better</span>
             </h2>
+            <p style={{ fontSize: 17, color: t.textSecondary, lineHeight: 1.8, marginBottom: 20 }}>
+              At Cassavant Precision Machine Tools, we believe that exceptional manufacturing starts with the right partner. We go beyond selling machines — we deliver complete solutions that help your shop run faster, cut more accurately, and grow more profitably.
+            </p>
+            <p style={{ fontSize: 17, color: t.textSecondary, lineHeight: 1.8 }}>
+              As a woman-owned business and authorized Mazak distributor, we bring the full power of Mazak's world-leading CNC technology to your shop floor, backed by our own team of factory-trained engineers and technicians who understand the demands of modern manufacturing.
+            </p>
           </div>
 
           <div style={{
+            flex: "1 1 340px",
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-            gap: 24,
+            gridTemplateColumns: "repeat(2, 1fr)",
+            gap: 16,
           }}>
-            {values.map((val, i) => (
-              <div
-                key={val.title}
-                style={{
-                  padding: "clamp(28px, 3vw, 40px)",
-                  borderRadius: 16,
-                  border: `1px solid ${t.borderPrimary}`,
-                  background: t.bgCard,
-                  opacity: isVisible("values") ? 1 : 0,
-                  transform: isVisible("values") ? "translateY(0)" : "translateY(30px)",
-                  transition: `all 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.1}s`,
-                }}
-              >
-                <h3 style={{
-                  fontSize: 20,
+            {missionStats.map((stat, i) => (
+              <div key={stat.label} style={{
+                padding: "28px 20px",
+                borderRadius: 18,
+                border: `1px solid ${i === 0 ? "#C12033" : t.borderPrimary}`,
+                background: i === 0 ? "#C12033" : t.bgSection,
+                color: i === 0 ? "#FFFFFF" : "inherit",
+                textAlign: "center",
+              }}>
+                <div style={{
+                  fontFamily: "'Space Mono', monospace",
+                  fontSize: "clamp(22px, 2.4vw, 30px)",
                   fontWeight: 700,
-                  letterSpacing: -0.3,
-                  marginBottom: 10,
+                  color: i === 0 ? "#FFFFFF" : "#C12033",
+                  marginBottom: 6,
                 }}>
-                  {val.title}
-                </h3>
-                <p style={{
-                  color: t.textSecondary,
-                  fontSize: 15,
-                  lineHeight: 1.7,
+                  {stat.value}
+                </div>
+                <div style={{
+                  fontSize: 11,
+                  color: i === 0 ? "rgba(255,255,255,0.8)" : t.textTertiary,
+                  fontFamily: "'Space Mono', monospace",
+                  letterSpacing: 1,
+                  textTransform: "uppercase",
+                  lineHeight: 1.4,
                 }}>
-                  {val.description}
-                </p>
+                  {stat.label}
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ==================== STORY / MILESTONES ==================== */}
-      <section id="story" data-animate style={{
-        padding: "clamp(60px, 8vw, 100px) clamp(24px, 5vw, 80px)",
+      {/* ==================== VALUES ==================== */}
+      <section id="values" data-animate style={{
+        padding: "clamp(64px, 8vw, 112px) 0",
         background: t.bgSection,
+        borderTop: `1px solid ${t.borderDivider}`,
+        borderBottom: `1px solid ${t.borderDivider}`,
       }}>
-        <div style={{
-          maxWidth: 1600,
-          margin: "0 auto",
-          opacity: isVisible("story") ? 1 : 0,
-          transform: isVisible("story") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <div className="section-label">Our Journey</div>
-            <h2 style={{
-              fontSize: "clamp(30px, 4vw, 48px)",
-              fontWeight: 800,
-              letterSpacing: -1.5,
-            }}>
-              Built on <span style={{ color: "#C12033" }}>Experience</span>
-            </h2>
-          </div>
-
+        <div className="container" style={reveal("values")}>
+          <SectionHeader align="center" eyebrow="What Drives Us" title={<>Our <span className="red-accent">Values</span></>} />
           <div style={{
-            position: "relative",
-            maxWidth: 900,
-            margin: "0 auto",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+            gap: 20,
           }}>
+            {values.map((val, i) => {
+              const Icon = val.icon;
+              return (
+                <div
+                  key={val.title}
+                  className="service-card"
+                  style={{ padding: "clamp(26px, 3vw, 36px)", cursor: "default", ...reveal("values", i * 0.08) }}
+                >
+                  <div className="icon-badge" style={{ marginBottom: 22 }}><Icon size={22} /></div>
+                  <h3 style={{ fontSize: 20, fontWeight: 700, letterSpacing: -0.3, marginBottom: 10 }}>
+                    {val.title}
+                  </h3>
+                  <p style={{ color: t.textSecondary, fontSize: 15, lineHeight: 1.7 }}>
+                    {val.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== STORY / MILESTONES ==================== */}
+      <section id="story" data-animate style={{ padding: "clamp(64px, 8vw, 112px) 0" }}>
+        <div className="container" style={reveal("story")}>
+          <SectionHeader align="center" eyebrow="Our Journey" title={<>Built on <span className="red-accent">Experience</span></>} />
+          <div style={{ position: "relative", maxWidth: 880, margin: "0 auto" }}>
             {/* Vertical timeline line */}
             <div style={{
               position: "absolute",
               left: 27,
-              top: 0,
-              bottom: 0,
+              top: 28,
+              bottom: 28,
               width: 2,
-              background: `linear-gradient(to bottom, #C1203340, ${t.borderPrimary})`,
+              background: `linear-gradient(to bottom, #C12033, ${t.borderPrimary})`,
             }} />
 
             {milestones.map((m, i) => (
@@ -309,58 +205,37 @@ const AboutPage = ({ isVisible }) => {
                 key={m.year}
                 style={{
                   display: "flex",
-                  gap: 32,
+                  gap: "clamp(16px, 3vw, 32px)",
                   alignItems: "flex-start",
-                  marginBottom: i < milestones.length - 1 ? 48 : 0,
-                  opacity: isVisible("story") ? 1 : 0,
-                  transform: isVisible("story") ? "translateY(0)" : "translateY(30px)",
-                  transition: `all 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.15}s`,
+                  marginBottom: i < milestones.length - 1 ? 28 : 0,
+                  ...reveal("story", i * 0.12),
                 }}
               >
-                {/* Timeline dot */}
                 <div style={{
                   width: 56,
                   height: 56,
                   borderRadius: "50%",
-                  background: t.bgCard,
-                  border: `2px solid #C12033`,
+                  background: i === milestones.length - 1 ? "#C12033" : t.bgCard,
+                  border: "2px solid #C12033",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: 18,
+                  fontSize: 16,
                   fontWeight: 700,
-                  color: "#C12033",
+                  color: i === milestones.length - 1 ? "#FFFFFF" : "#C12033",
                   fontFamily: "'Space Mono', monospace",
                   flexShrink: 0,
-                  boxShadow: `0 0 0 6px ${t.bgSection}`,
+                  boxShadow: `0 0 0 6px ${t.bgMain}`,
                   position: "relative",
                   zIndex: 1,
                 }}>
                   {String(i + 1).padStart(2, "0")}
                 </div>
-
-                {/* Content card */}
-                <div style={{
-                  flex: 1,
-                  padding: "clamp(20px, 3vw, 32px)",
-                  borderRadius: 14,
-                  border: `1px solid ${t.borderPrimary}`,
-                  background: t.bgCard,
-                }}>
-                  <h3 style={{
-                    fontSize: 20,
-                    fontWeight: 700,
-                    marginBottom: 8,
-                    letterSpacing: -0.3,
-                  }}>
+                <div className="service-card" style={{ flex: 1, padding: "clamp(20px, 3vw, 28px)", cursor: "default" }}>
+                  <h3 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8, letterSpacing: -0.3 }}>
                     {m.year}
                   </h3>
-                  <p style={{
-                    fontSize: 14,
-                    color: t.textTertiary,
-                    lineHeight: 1.7,
-                    margin: 0,
-                  }}>
+                  <p style={{ fontSize: 15, color: t.textTertiary, lineHeight: 1.7 }}>
                     {m.detail}
                   </p>
                 </div>
@@ -372,64 +247,35 @@ const AboutPage = ({ isVisible }) => {
 
       {/* ==================== WHY CHOOSE US ==================== */}
       <section id="strengths" data-animate style={{
-        padding: "clamp(60px, 8vw, 100px) clamp(24px, 5vw, 80px)",
-        maxWidth: 1600,
-        margin: "0 auto",
+        padding: "clamp(64px, 8vw, 112px) 0",
+        background: t.bgSection,
+        borderTop: `1px solid ${t.borderDivider}`,
+        borderBottom: `1px solid ${t.borderDivider}`,
       }}>
-        <div style={{
-          opacity: isVisible("strengths") ? 1 : 0,
-          transform: isVisible("strengths") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <div style={{ marginBottom: 48 }}>
-            <div className="section-label">Why CPMT</div>
-            <h2 style={{
-              fontSize: "clamp(30px, 4vw, 48px)",
-              fontWeight: 800,
-              letterSpacing: -1.5,
-            }}>
-              Why Choose <span style={{ color: "#C12033" }}>Us</span>
-            </h2>
-          </div>
-
+        <div className="container" style={reveal("strengths")}>
+          <SectionHeader eyebrow="Why CPMT" title={<>Why Choose <span className="red-accent">Us</span></>} />
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(380px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 360px), 1fr))",
             gap: 16,
           }}>
             {strengths.map((item, i) => (
               <div
                 key={item.label}
+                className="service-card"
                 style={{
                   display: "flex",
                   alignItems: "flex-start",
-                  gap: 16,
-                  padding: "24px 28px",
-                  borderRadius: 12,
-                  border: `1px solid ${t.borderPrimary}`,
-                  background: t.bgCard,
-                  transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-                  opacity: isVisible("strengths") ? 1 : 0,
-                  transform: isVisible("strengths") ? "translateY(0)" : "translateY(20px)",
-                  transitionDelay: `${i * 0.08}s`,
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.borderColor = "#C1203340";
-                  e.currentTarget.style.transform = "translateY(-2px)";
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.borderColor = t.borderPrimary;
-                  e.currentTarget.style.transform = "translateY(0)";
+                  gap: 14,
+                  padding: "22px 24px",
+                  cursor: "default",
+                  ...reveal("strengths", i * 0.05),
                 }}
               >
-                <span style={{ color: "#C12033", fontSize: 8, marginTop: 7, flexShrink: 0 }}>◆</span>
+                <LuCircleCheck size={22} style={{ color: "#C12033", flexShrink: 0, marginTop: 1 }} />
                 <div>
-                  <div style={{ fontSize: 16, fontWeight: 600, marginBottom: 4 }}>
-                    {item.label}
-                  </div>
-                  <div style={{ fontSize: 14, color: t.textTertiary, lineHeight: 1.6 }}>
-                    {item.desc}
-                  </div>
+                  <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>{item.label}</div>
+                  <div style={{ fontSize: 14, color: t.textTertiary, lineHeight: 1.6 }}>{item.desc}</div>
                 </div>
               </div>
             ))}
@@ -438,74 +284,33 @@ const AboutPage = ({ isVisible }) => {
       </section>
 
       {/* ==================== TERRITORY ==================== */}
-      <section id="territory" data-animate style={{
-        padding: "clamp(60px, 8vw, 100px) clamp(24px, 5vw, 80px)",
-        background: t.bgSection,
-      }}>
-        <div style={{
-          maxWidth: 1600,
-          margin: "0 auto",
-          opacity: isVisible("territory") ? 1 : 0,
-          transform: isVisible("territory") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <div className="section-label">Our Territory</div>
-            <h2 style={{
-              fontSize: "clamp(30px, 4vw, 48px)",
-              fontWeight: 800,
-              letterSpacing: -1.5,
-            }}>
-              Where We <span style={{ color: "#C12033" }}>Serve</span>
-            </h2>
-            <p style={{
-              fontSize: 17,
-              color: t.textSecondary,
-              lineHeight: 1.7,
-              maxWidth: 620,
-              margin: "16px auto 0",
-            }}>
-              We provide Mazak CNC machine sales, service, and support across the following territories.
-            </p>
-          </div>
-
+      <section id="territory" data-animate style={{ padding: "clamp(64px, 8vw, 112px) 0 0" }}>
+        <div className="container" style={reveal("territory")}>
+          <SectionHeader
+            align="center"
+            eyebrow="Our Territory"
+            title={<>Where We <span className="red-accent">Serve</span></>}
+            description="We provide Mazak CNC machine sales, service, and support across the following territories."
+          />
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
-            gap: 20,
-            maxWidth: 1100,
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+            gap: 16,
+            maxWidth: 1200,
             margin: "0 auto",
           }}>
-            {[
-              { region: "Arizona", detail: "Statewide" },
-              { region: "New Mexico", detail: "Statewide" },
-              { region: "Southern California", detail: "Regional" },
-              { region: "Clark County, NV", detail: "Las Vegas metro area" },
-              { region: "El Paso, TX", detail: "El Paso County" },
-            ].map((territory, i) => (
+            {territories.map((territory, i) => (
               <div
                 key={territory.region}
-                style={{
-                  padding: "28px 24px",
-                  borderRadius: 14,
-                  border: `1px solid ${t.borderPrimary}`,
-                  background: t.bgCard,
-                  textAlign: "center",
-                  opacity: isVisible("territory") ? 1 : 0,
-                  transform: isVisible("territory") ? "translateY(0)" : "translateY(20px)",
-                  transition: `all 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.1}s`,
-                }}
+                className="service-card"
+                style={{ padding: "26px 22px", textAlign: "center", cursor: "default", ...reveal("territory", i * 0.08) }}
               >
-                <div style={{
-                  fontSize: 20,
-                  fontWeight: 700,
-                  letterSpacing: -0.3,
-                  marginBottom: 6,
-                }}>
+                <LuMapPin size={22} style={{ color: "#C12033", marginBottom: 12 }} />
+                <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: -0.3, marginBottom: 6 }}>
                   {territory.region}
                 </div>
                 <div style={{
-                  fontSize: 13,
+                  fontSize: 12,
                   color: t.textTertiary,
                   fontFamily: "'Space Mono', monospace",
                   letterSpacing: 1,
@@ -519,47 +324,13 @@ const AboutPage = ({ isVisible }) => {
         </div>
       </section>
 
-      {/* ==================== BOTTOM CTA ==================== */}
-      <section style={{
-        padding: "clamp(80px, 10vw, 120px) clamp(24px, 5vw, 80px)",
-        background: t.ctaGradient,
-      }}>
-        <div style={{
-          maxWidth: 800,
-          margin: "0 auto",
-          textAlign: "center",
-        }}>
-          <div className="section-label">
-            Let's Work Together
-          </div>
-          <h2 style={{
-            fontSize: "clamp(26px, 4vw, 44px)",
-            fontWeight: 800,
-            letterSpacing: -1,
-            marginBottom: 16,
-          }}>
-            Ready to elevate your{" "}
-            <span style={{ color: "#C12033" }}>manufacturing?</span>
-          </h2>
-          <p style={{
-            fontSize: 17,
-            color: t.textSecondary,
-            lineHeight: 1.7,
-            maxWidth: 560,
-            margin: "0 auto 32px",
-          }}>
-            Whether you're looking for a new machine, need service on your existing equipment, or want to explore automation — our team is here to help.
-          </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link to="/contact" className="cta-primary">
-              Contact Us →
-            </Link>
-            <Link to="/machines" className="cta-outline">
-              View Machines
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTABand
+        eyebrow="Let's Work Together"
+        title={<>Ready to elevate your <span style={{ color: "#E8475A" }}>manufacturing?</span></>}
+        description="Whether you're looking for a new machine, need service on your existing equipment, or want to explore automation — our team is here to help."
+        primary={{ label: "Contact Us", to: "/contact" }}
+        secondary={{ label: "View Machines", to: "/machines" }}
+      />
     </>
   );
 };

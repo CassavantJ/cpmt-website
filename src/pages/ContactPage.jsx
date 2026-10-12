@@ -1,16 +1,52 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { LuPhone, LuMail, LuMapPin, LuArrowRight, LuCircleCheck, LuHeadset } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import siteConfig from "../siteConfig";
+import PageHero from "../components/PageHero";
+
+const interestOptions = [
+  { value: "general", label: "General Inquiry" },
+  { value: "new-machine", label: "New Machine Quote" },
+  { value: "used-machine", label: "Pre-Owned Machine" },
+  { value: "service", label: "Service & Repair" },
+  { value: "automation", label: "Automation Solutions" },
+  { value: "financing", label: "Financing" },
+];
+
+const emptyForm = { name: "", email: "", phone: "", message: "", interest: "general" };
+const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 const ContactPage = ({ isVisible }) => {
+  useDocumentTitle("Contact");
   const { t } = useTheme();
-  const [contactForm, setContactForm] = useState({ name: "", email: "", phone: "", message: "", interest: "general" });
+  const [searchParams] = useSearchParams();
+  const requestedInterest = searchParams.get("interest");
+  const initialInterest = interestOptions.some((o) => o.value === requestedInterest) ? requestedInterest : "general";
+
+  const [contactForm, setContactForm] = useState({ ...emptyForm, interest: initialInterest });
+  const [errors, setErrors] = useState({});
   const [submitState, setSubmitState] = useState("idle"); // idle | sending | sent | error
 
-  const handleSubmit = async () => {
-    if (!contactForm.name || !contactForm.email || !contactForm.message) {
-      alert("Please fill in your name, email, and message.");
-      return;
-    }
+  const update = (field) => (e) => {
+    setContactForm({ ...contactForm, [field]: e.target.value });
+    if (errors[field]) setErrors({ ...errors, [field]: undefined });
+  };
+
+  const validate = () => {
+    const next = {};
+    if (!contactForm.name.trim()) next.name = "Please enter your name.";
+    if (!contactForm.email.trim()) next.email = "Please enter your email.";
+    else if (!isValidEmail(contactForm.email.trim())) next.email = "Please enter a valid email address.";
+    if (!contactForm.message.trim()) next.message = "Please tell us how we can help.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
     setSubmitState("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -20,146 +56,169 @@ const ContactPage = ({ isVisible }) => {
       });
       if (!res.ok) throw new Error("Failed to send");
       setSubmitState("sent");
-      setContactForm({ name: "", email: "", phone: "", message: "", interest: "general" });
+      setContactForm({ ...emptyForm });
     } catch {
       setSubmitState("error");
     }
   };
 
-  return (
-    <section id="contact" data-animate style={{
-      padding: "140px clamp(24px, 5vw, 80px) clamp(80px, 10vw, 140px)",
-      maxWidth: 1600,
-      margin: "0 auto",
-    }}>
-      <div style={{
-        opacity: isVisible("contact") ? 1 : 0,
-        transform: isVisible("contact") ? "translateY(0)" : "translateY(40px)",
-        transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-      }}>
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(400px, 1fr))",
-          gap: "clamp(40px, 6vw, 80px)",
-        }}>
-          <div>
-            <div className="section-label">Get In Touch</div>
-            <h2 style={{ fontSize: "clamp(34px, 5vw, 52px)", fontWeight: 800, letterSpacing: -2, marginBottom: 20 }}>
-              Let's Find Your<br />
-              <span style={{ color: "#C12033" }}>Next Machine</span>
-            </h2>
-            <p style={{ color: t.textTertiary, fontSize: 16, lineHeight: 1.7, marginBottom: 40 }}>
-              Whether you're quoting a single machine or outfitting an entire facility, our team is ready to help.
-            </p>
+  const contactItems = [
+    { icon: LuPhone, label: "Call Us", value: siteConfig.phone.label, href: siteConfig.phone.href },
+    { icon: LuMail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+    { icon: LuMapPin, label: "Visit", value: siteConfig.location },
+  ];
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-              {[
-                { label: "Call Us", value: "(602) 487-4134", icon: "☎" },
-                { label: "Email", value: "sales@cpmtusa.com", icon: "✉" },
-                { label: "Visit", value: "Phoenix, AZ", icon: "◉" },
-              ].map((info) => (
-                <div key={info.label} style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                  <div style={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: 10,
-                    background: t.bgCard,
-                    border: `1px solid ${t.borderPrimary}`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 18,
-                  }}>
-                    {info.icon}
+  const fieldError = (field) =>
+    errors[field] && <p id={`${field}-error`} className="field-error">{errors[field]}</p>;
+  const fieldProps = (field) => ({
+    id: field,
+    name: field,
+    className: "input-field",
+    value: contactForm[field],
+    onChange: update(field),
+    "aria-invalid": errors[field] ? "true" : undefined,
+    "aria-describedby": errors[field] ? `${field}-error` : undefined,
+  });
+
+  return (
+    <>
+      <PageHero
+        breadcrumbs={[{ label: "Contact" }]}
+        eyebrow="Get In Touch"
+        title={<>Let's Find Your <span className="red-accent">Next Machine</span></>}
+        description="Whether you're quoting a single machine or outfitting an entire facility, our team is ready to help."
+      />
+
+      <section id="contact" data-animate style={{ padding: "clamp(56px, 7vw, 96px) 0 clamp(80px, 10vw, 128px)" }}>
+        <div className="container contact-layout" style={{
+          opacity: isVisible("contact") ? 1 : 0,
+          transform: isVisible("contact") ? "translateY(0)" : "translateY(40px)",
+          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        }}>
+          {/* Contact details */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {contactItems.map(({ icon: Icon, label, value, href }) => {
+              const inner = (
+                <>
+                  <div className="icon-badge"><Icon size={22} /></div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 12, color: t.textTertiary, fontFamily: "'Space Mono', monospace", fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase" }}>{label}</div>
+                    <div style={{ fontSize: 18, fontWeight: 700, marginTop: 2, overflowWrap: "anywhere" }}>{value}</div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: 12, color: t.textTertiary, fontFamily: "'Space Mono', monospace", letterSpacing: 1, textTransform: "uppercase" }}>{info.label}</div>
-                    <div style={{ fontSize: 17, fontWeight: 600 }}>{info.value}</div>
-                  </div>
-                </div>
-              ))}
+                </>
+              );
+              const style = { display: "flex", alignItems: "center", gap: 16, padding: "18px 20px", textDecoration: "none", color: "inherit", cursor: href ? "pointer" : "default" };
+              return href ? (
+                <a key={label} href={href} className="service-card" style={style}>{inner}</a>
+              ) : (
+                <div key={label} className="service-card" style={style}>{inner}</div>
+              );
+            })}
+
+            <div style={{
+              marginTop: 8,
+              padding: "24px",
+              borderRadius: 16,
+              background: t.panelBg,
+              border: `1px solid ${t.panelBorder}`,
+              color: "#FAFAFA",
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
+                <LuHeadset size={20} style={{ color: "#E8475A" }} />
+                <div style={{ fontWeight: 700, fontSize: 16 }}>Machine down?</div>
+              </div>
+              <p style={{ fontSize: 14, color: "rgba(250,250,250,0.7)", lineHeight: 1.6, marginBottom: 16 }}>
+                Skip the form — call our 24/7 service hotline for emergency support.
+              </p>
+              <a href={siteConfig.serviceHotline.href} className="cta-primary btn-sm">
+                <LuPhone size={16} /> {siteConfig.serviceHotline.label}
+              </a>
             </div>
           </div>
 
+          {/* Form */}
           <div style={{
             background: t.bgCard,
             border: `1px solid ${t.borderPrimary}`,
-            borderRadius: 16,
-            padding: "clamp(28px, 4vw, 44px)",
+            borderRadius: 20,
+            padding: "clamp(24px, 4vw, 44px)",
+            boxShadow: t.shadowCardHover,
           }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
-              <div>
-                <label style={{ fontSize: 12, color: t.textTertiary, fontFamily: "'Space Mono', monospace", letterSpacing: 1, display: "block", marginBottom: 6 }}>NAME</label>
-                <input
-                  className="input-field"
-                  placeholder="John Smith"
-                  value={contactForm.name}
-                  onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                />
+            {submitState === "sent" ? (
+              <div role="status" style={{ textAlign: "center", padding: "40px 0" }}>
+                <LuCircleCheck size={56} style={{ color: "#C12033", marginBottom: 20 }} />
+                <h2 style={{ fontSize: 28, fontWeight: 800, letterSpacing: "-0.02em", marginBottom: 10 }}>Message sent</h2>
+                <p style={{ color: t.textSecondary, fontSize: 16, lineHeight: 1.7, maxWidth: 380, margin: "0 auto 28px" }}>
+                  Thanks for reaching out. A member of our team will get back to you soon.
+                </p>
+                <button type="button" className="cta-outline" onClick={() => setSubmitState("idle")}>
+                  Send another message
+                </button>
               </div>
-              <div>
-                <label style={{ fontSize: 12, color: t.textTertiary, fontFamily: "'Space Mono', monospace", letterSpacing: 1, display: "block", marginBottom: 6 }}>EMAIL</label>
-                <input
-                  className="input-field"
-                  placeholder="john@company.com"
-                  value={contactForm.email}
-                  onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                />
-              </div>
-            </div>
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, color: t.textTertiary, fontFamily: "'Space Mono', monospace", letterSpacing: 1, display: "block", marginBottom: 6 }}>PHONE</label>
-              <input
-                className="input-field"
-                placeholder="(602) 555-0000"
-                value={contactForm.phone}
-                onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
-              />
-            </div>
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 12, color: t.textTertiary, fontFamily: "'Space Mono', monospace", letterSpacing: 1, display: "block", marginBottom: 6 }}>INTEREST</label>
-              <select
-                className="input-field"
-                value={contactForm.interest}
-                onChange={(e) => setContactForm({ ...contactForm, interest: e.target.value })}
-                style={{ cursor: "pointer" }}
-              >
-                <option value="general">General Inquiry</option>
-                <option value="new-machine">New Machine Quote</option>
-                <option value="used-machine">Pre-Owned Machine</option>
-                <option value="service">Service & Repair</option>
-                <option value="automation">Automation Solutions</option>
-                <option value="financing">Financing</option>
-              </select>
-            </div>
-            <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 12, color: t.textTertiary, fontFamily: "'Space Mono', monospace", letterSpacing: 1, display: "block", marginBottom: 6 }}>MESSAGE</label>
-              <textarea
-                className="input-field"
-                placeholder="Tell us about your application..."
-                rows={4}
-                style={{ resize: "vertical", fontFamily: "'Outfit', sans-serif" }}
-                value={contactForm.message}
-                onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-              />
-            </div>
-            <button
-              className="cta-primary"
-              style={{ width: "100%", justifyContent: "center", opacity: submitState === "sending" ? 0.6 : 1 }}
-              onClick={handleSubmit}
-              disabled={submitState === "sending"}
-            >
-              {submitState === "sending" ? "Sending..." : submitState === "sent" ? "Sent Successfully ✓" : "Submit Inquiry →"}
-            </button>
-            {submitState === "error" && (
-              <p style={{ color: "#C12033", fontSize: 14, marginTop: 12, textAlign: "center" }}>
-                Something went wrong. Please try again or email us directly.
-              </p>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate>
+                <h2 style={{ fontSize: 24, fontWeight: 800, letterSpacing: "-0.02em", marginBottom: 6 }}>Send us a message</h2>
+                <p style={{ color: t.textTertiary, fontSize: 14, marginBottom: 28 }}>
+                  Fields marked <span style={{ color: "#C12033" }}>*</span> are required.
+                </p>
+
+                <div className="form-row" style={{ marginBottom: 18 }}>
+                  <div>
+                    <label htmlFor="name" className="field-label">Name<span className="req">*</span></label>
+                    <input {...fieldProps("name")} autoComplete="name" placeholder="John Smith" required />
+                    {fieldError("name")}
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="field-label">Email<span className="req">*</span></label>
+                    <input {...fieldProps("email")} type="email" autoComplete="email" placeholder="john@company.com" required />
+                    {fieldError("email")}
+                  </div>
+                </div>
+                <div className="form-row" style={{ marginBottom: 18 }}>
+                  <div>
+                    <label htmlFor="phone" className="field-label">Phone</label>
+                    <input {...fieldProps("phone")} type="tel" autoComplete="tel" placeholder="(555) 555-0000" />
+                  </div>
+                  <div>
+                    <label htmlFor="interest" className="field-label">I'm interested in</label>
+                    <select {...fieldProps("interest")} style={{ cursor: "pointer" }}>
+                      {interestOptions.map((o) => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div style={{ marginBottom: 26 }}>
+                  <label htmlFor="message" className="field-label">Message<span className="req">*</span></label>
+                  <textarea
+                    {...fieldProps("message")}
+                    placeholder="Tell us about your application..."
+                    rows={5}
+                    style={{ resize: "vertical", fontFamily: "'Outfit', sans-serif" }}
+                    required
+                  />
+                  {fieldError("message")}
+                </div>
+                <button
+                  type="submit"
+                  className="cta-primary"
+                  style={{ width: "100%", opacity: submitState === "sending" ? 0.7 : 1 }}
+                  disabled={submitState === "sending"}
+                >
+                  {submitState === "sending" ? "Sending..." : <>Submit Inquiry <LuArrowRight size={18} /></>}
+                </button>
+                {submitState === "error" && (
+                  <p role="alert" style={{ color: "#C12033", fontSize: 14, marginTop: 14, textAlign: "center", lineHeight: 1.6 }}>
+                    Something went wrong sending your message. Please try again or email us at{" "}
+                    <a href={`mailto:${siteConfig.email}`} style={{ color: "#C12033", fontWeight: 600 }}>{siteConfig.email}</a>.
+                  </p>
+                )}
+              </form>
             )}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };
 

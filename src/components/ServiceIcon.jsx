@@ -10,8 +10,7 @@ const iconMap = {
 };
 
 const ServiceIcon = ({ slug, size = 20 }) => {
-  const Icon = iconMap[slug];
-  if (!Icon) return null;
+  const Icon = iconMap[slug] || LuWrench;
   return <Icon size={size} />;
 };
 
