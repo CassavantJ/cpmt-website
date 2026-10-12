@@ -103,23 +103,19 @@ const HomePage = ({ isVisible }) => {
         <div className="container" style={{ position: "relative", zIndex: 1, width: "100%" }}>
           <div style={{ maxWidth: 860 }}>
             <div style={{
-              display: "inline-flex",
+              display: "flex",
               alignItems: "center",
-              gap: 10,
-              padding: "8px 16px 8px 12px",
-              borderRadius: 100,
-              border: "1px solid rgba(255,255,255,0.16)",
-              background: "rgba(255,255,255,0.06)",
-              backdropFilter: "blur(8px)",
+              gap: 14,
               fontFamily: "'Space Mono', monospace",
-              fontSize: "clamp(10px, 2.6vw, 11px)",
-              letterSpacing: "clamp(1px, 0.4vw, 2px)",
+              fontSize: "clamp(10px, 2.6vw, 12px)",
+              fontWeight: 700,
+              letterSpacing: "clamp(1.5px, 0.5vw, 3px)",
               textTransform: "uppercase",
-              color: "rgba(255,255,255,0.85)",
-              marginBottom: 28,
+              color: "rgba(255,255,255,0.8)",
+              marginBottom: 24,
               animation: "fadeUp 0.8s ease-out 0.2s both",
             }}>
-              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E8475A", boxShadow: "0 0 0 4px rgba(232,71,90,0.25)" }} />
+              <span style={{ width: 36, height: 2, borderRadius: 2, background: "#E8475A", flexShrink: 0 }} />
               Cassavant Precision Machine Tools
             </div>
 
