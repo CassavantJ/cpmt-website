@@ -18,15 +18,15 @@ const IndustriesPage = ({ isVisible }) => {
       stat: "AS9100",
       image: "/images/industries/aerospace.png",
       description: "From turbine blades to structural components, aerospace manufacturing demands extreme precision and traceability. We keep your multi-tasking and 5-axis machines holding the tight tolerances flight-critical parts require — with documented service your quality system can rely on.",
-      highlights: ["5-axis & multi-tasking machine service", "Documented service reports", "Complex alloy application support", "Preventive maintenance programs"],
+      highlights: ["5-axis & multi-tasking machine service", "Documented service reports", "24/7 emergency breakdown response", "Preventive maintenance programs"],
     },
     {
       name: "Automotive",
       icon: "🏎",
       stat: "IATF 16949",
       image: "/images/industries/automotive.png",
-      description: "High-volume production with zero-defect expectations. Whether you're machining engine blocks, transmission housings, or EV components, every hour of downtime counts. Our service team keeps your turning and machining centers running at the cycle times and consistency automotive suppliers demand.",
-      highlights: ["24/7 emergency breakdown response", "Preventive maintenance programs", "Cycle time optimization", "Same-day critical parts shipping"],
+      description: "High-volume production with zero-defect expectations. Whether you're machining engine blocks, transmission housings, or EV components, every hour of downtime counts. Our service team keeps your turning and machining centers running with the consistency automotive suppliers demand.",
+      highlights: ["24/7 emergency breakdown response", "Preventive maintenance programs", "On-site & remote diagnostics", "Same-day critical parts shipping"],
     },
     {
       name: "Medical",
@@ -34,7 +34,7 @@ const IndustriesPage = ({ isVisible }) => {
       stat: "ISO 13485",
       image: "/images/industries/medical.png",
       description: "Implants, surgical instruments, and diagnostic equipment require surfaces and tolerances that leave no margin for error. We keep your machines maintained and accurate so they meet the stringent demands of the medical device industry.",
-      highlights: ["Inspection checklists & reports", "Accuracy-focused maintenance", "Surface finish troubleshooting", "Application engineering support"],
+      highlights: ["Inspection checklists & reports", "Accuracy-focused maintenance", "Surface finish troubleshooting", "Genuine OEM parts"],
     },
     {
       name: "Defense & Government",
@@ -42,7 +42,7 @@ const IndustriesPage = ({ isVisible }) => {
       stat: "ITAR",
       image: "/images/industries/defense.png",
       description: "Mission-critical components for land, sea, and air platforms. We help defense contractors keep the machines that cut hard metals and complex geometries running reliably — and as a GSA contract holder, we make service easy to procure.",
-      highlights: ["GSA contract holder", "Hard metal application support", "5-axis machine service", "Spindle repair & rebuild"],
+      highlights: ["GSA contract holder", "On-site & remote diagnostics", "5-axis machine service", "Spindle repair & rebuild"],
     },
     {
       name: "Energy & Oil/Gas",
@@ -58,7 +58,7 @@ const IndustriesPage = ({ isVisible }) => {
       stat: "ISO 14644",
       image: "/images/industries/semiconductors.png",
       description: "Semiconductor manufacturing equipment demands ultra-precise components with mirror-like surface finishes and tight tolerances — from vacuum chamber components to wafer handling assemblies. We keep the high-speed machining and Swiss-type turning equipment that makes them precise and productive.",
-      highlights: ["Accuracy-focused maintenance", "Surface finish troubleshooting", "High-speed machine service", "Application engineering support"],
+      highlights: ["Accuracy-focused maintenance", "Surface finish troubleshooting", "High-speed machine service", "Genuine OEM parts"],
     },
     {
       name: "General Manufacturing",
@@ -78,7 +78,7 @@ const IndustriesPage = ({ isVisible }) => {
         breadcrumbs={[{ label: "Industries" }]}
         eyebrow="Industries We Serve"
         title={<>Precision Solutions for <span className="red-accent">Every Sector</span></>}
-        description="We understand that every industry has unique manufacturing challenges — from the materials you cut to the certifications you carry. Our service and engineering expertise is tailored to keep your machines meeting your exact requirements."
+        description="We understand that every industry has unique manufacturing challenges — from the materials you cut to the certifications you carry. When a machine goes down, our factory-trained technicians get it back to meeting your exact requirements — fast."
         actions={<Link to="/contact" className="cta-primary">Request Information <LuArrowRight size={18} /></Link>}
       >
         {/* Jump links to each industry */}
@@ -214,8 +214,8 @@ const IndustriesPage = ({ isVisible }) => {
       <CTABand
         eyebrow="Your Industry, Our Expertise"
         title={<>Don't see your industry? <span style={{ color: "#E8475A" }}>We can help.</span></>}
-        description="Our technicians and application engineers work across dozens of sectors. Whatever you're machining, we'll keep your shop running."
-        primary={{ label: "Talk to an Engineer", to: "/contact" }}
+        description="Our technicians work across dozens of sectors. Whatever you're machining, we'll keep your shop running."
+        primary={{ label: "Request Service", to: "/contact?interest=service" }}
         secondary={{ label: "View Services", to: "/services" }}
       />
     </>

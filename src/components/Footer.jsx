@@ -14,7 +14,6 @@ const Footer = () => {
         { label: "Preventive Maintenance", to: "/services/preventive-maintenance" },
         { label: "Parts & Accessories", to: "/services/parts" },
         { label: "Technical Support", to: "/services/technical-support" },
-        { label: "Engineering", to: "/services/engineering" },
         { label: "Training", to: "/services/training" },
       ],
     },

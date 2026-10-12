@@ -29,7 +29,7 @@ const SupportPage = ({ isVisible }) => {
       image: "/images/support/machine-servicing.jpeg",
       description: "When your machines need service, our factory-trained Mazak technicians provide fast response times and expert diagnostics. We minimize your downtime so you can get back to production.",
       features: [
-        "Factory-trained Mazak service engineers",
+        "Factory-trained Mazak service technicians",
         "On-site and remote diagnostics",
         "Emergency breakdown response",
         "Mechanical, electrical, and CNC repairs",
@@ -83,7 +83,7 @@ const SupportPage = ({ isVisible }) => {
 
   const quickLinks = [
     { icon: LuSend, label: "Submit Service Request", desc: "Need a repair? Get a technician scheduled.", to: "/contact?interest=service" },
-    { icon: LuHeadset, label: "Technical Support", desc: "Troubleshooting help from our engineering team.", to: "/contact?interest=technical-support" },
+    { icon: LuHeadset, label: "Technical Support", desc: "Troubleshooting help from our service team.", to: "/contact?interest=technical-support" },
     { icon: LuGraduationCap, label: "Training Programs", desc: "Operator and programmer training for your team.", to: "/services/training" },
     { icon: LuShieldCheck, label: "Preventive Maintenance Plans", desc: "Custom PM programs to prevent unplanned downtime.", to: "/services/preventive-maintenance" },
   ];

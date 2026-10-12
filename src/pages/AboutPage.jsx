@@ -14,7 +14,7 @@ const AboutPage = ({ isVisible }) => {
     {
       icon: LuTarget,
       title: "Precision First",
-      description: "Every repair we make, every solution we engineer, and every service call we answer is driven by an unwavering commitment to precision and quality.",
+      description: "Every repair we make, every part we replace, and every service call we answer is driven by an unwavering commitment to precision and quality.",
     },
     {
       icon: LuUsers,
@@ -24,7 +24,7 @@ const AboutPage = ({ isVisible }) => {
     {
       icon: LuAward,
       title: "Technical Excellence",
-      description: "Our factory-trained engineers and technicians bring deep expertise to every job, from first diagnosis through repair and ongoing support.",
+      description: "Our factory-trained technicians bring deep expertise to every job, from first diagnosis through repair and ongoing support.",
     },
     {
       icon: LuLightbulb,
@@ -36,14 +36,14 @@ const AboutPage = ({ isVisible }) => {
   const milestones = [
     { year: "Founded", detail: "Cassavant Precision Machine Tools established, committed to delivering world-class CNC machine service and support." },
     { year: "Growth", detail: "Expanded our service capabilities with factory-trained technicians and a dedicated parts department for rapid response." },
-    { year: "Innovation", detail: "Added application engineering and operator training, helping customers get more from the machines they already own." },
-    { year: "Today", detail: "A full-service partner for CNC machine service, parts, engineering, and support — serving manufacturers across the region." },
+    { year: "Innovation", detail: "Added remote diagnostics and preventive maintenance programs to catch problems early and get machines back up faster." },
+    { year: "Today", detail: "A dedicated partner for CNC machine repair, parts, and support — serving manufacturers across the region." },
   ];
 
   const strengths = [
     { label: "Woman-Owned Business", desc: "Proudly woman-owned and operated, bringing diverse leadership and a partnership-first approach to the CNC industry." },
     { label: "Factory-Trained Technicians", desc: "Our service team is certified by Mazak to handle everything from routine PM to complex repairs." },
-    { label: "Application Engineering", desc: "Dedicated engineers who analyze your parts and processes to recommend the optimal tooling and approach." },
+    { label: "Remote Diagnostics", desc: "Remote troubleshooting to pinpoint problems fast and get you back in production sooner." },
     { label: "24/7 Service Support", desc: "Emergency breakdown response and remote diagnostics to minimize your downtime." },
     { label: "Genuine OEM Parts", desc: "Genuine Mazak replacement parts in stock, with same-day shipping on critical orders placed before noon." },
     { label: "Preventive Maintenance Programs", desc: "Custom PM schedules and service contracts that prevent breakdowns and extend machine life." },
@@ -55,7 +55,7 @@ const AboutPage = ({ isVisible }) => {
     { value: "100%", label: "Dedicated Service" },
     { value: "WBE", label: "Woman-Owned Business" },
     { value: "24/7", label: "Service Support" },
-    { value: "Expert", label: "Application Engineering" },
+    { value: "OEM", label: "Genuine Parts" },
   ];
 
   const territories = [
@@ -78,7 +78,7 @@ const AboutPage = ({ isVisible }) => {
         breadcrumbs={[{ label: "About Us" }]}
         eyebrow="About Us"
         title={<>Your Partner in <span className="red-accent">Precision Manufacturing</span></>}
-        description="Cassavant Precision Machine Tools is a woman-owned CNC machine service company — delivering factory-trained technicians, genuine parts, and engineering expertise to manufacturers who demand the best."
+        description="Cassavant Precision Machine Tools is a woman-owned CNC machine service company — delivering factory-trained technicians, genuine parts, and fast repairs to manufacturers who can't afford downtime."
         actions={
           <>
             <Link to="/contact" className="cta-primary">Get in Touch <LuArrowRight size={18} /></Link>
@@ -105,7 +105,7 @@ const AboutPage = ({ isVisible }) => {
               At Cassavant Precision Machine Tools, we believe that exceptional manufacturing starts with the right partner. We go beyond fixing machines — we deliver complete service solutions that help your shop run faster, cut more accurately, and grow more profitably.
             </p>
             <p style={{ fontSize: 17, color: t.textSecondary, lineHeight: 1.8 }}>
-              As a woman-owned business, we bring a team of factory-trained engineers and technicians to your shop floor — people who understand the demands of modern manufacturing and keep your Mazak CNC equipment accurate, reliable, and productive.
+              As a woman-owned business, we bring a team of factory-trained technicians to your shop floor — people who understand the demands of modern manufacturing and keep your Mazak CNC equipment accurate, reliable, and productive.
             </p>
           </div>
 

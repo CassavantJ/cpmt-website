@@ -1,11 +1,10 @@
-import { LuWrench, LuCpu, LuShieldCheck, LuPackage, LuHeadset, LuGraduationCap } from "react-icons/lu";
+import { LuWrench, LuShieldCheck, LuPackage, LuHeadset, LuGraduationCap } from "react-icons/lu";
 
 const iconMap = {
   "field-service": LuWrench,
   "preventive-maintenance": LuShieldCheck,
   "parts": LuPackage,
   "technical-support": LuHeadset,
-  "engineering": LuCpu,
   "training": LuGraduationCap,
 };
 
