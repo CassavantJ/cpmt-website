@@ -54,16 +54,16 @@ const SupportPage = ({ isVisible }) => {
     },
     {
       icon: "📋",
-      title: "Warranty Registration",
-      image: "/images/support/warranty-registration.webp",
-      description: "Register your new Mazak machine to activate your warranty coverage. Quick and easy process that ensures you're protected from day one.",
+      title: "Technical Support",
+      image: "/images/services/turnkey-solutions.webp",
+      description: "Many machine issues can be diagnosed without waiting for a site visit. Our team walks your operators through troubleshooting and pinpoints the problem so the fix happens faster.",
       features: [
-        "Fast online registration process",
-        "Full warranty coverage activation",
-        "Maintenance schedule setup",
-        "Access to technical resources",
+        "Phone and remote troubleshooting",
+        "Alarm and error code diagnosis",
+        "CNC control and parameter support",
+        "Program and setup troubleshooting",
       ],
-      cta: "Register Machine",
+      cta: "Get Technical Support",
       ctaLink: "/contact",
       color: "#C12033",
     },
@@ -72,8 +72,8 @@ const SupportPage = ({ isVisible }) => {
   const quickLinks = [
     { label: "Submit Service Request", desc: "Need a repair? Get a technician scheduled.", to: "/contact", icon: "→" },
     { label: "Technical Support", desc: "Troubleshooting help from our engineering team.", to: "/contact", icon: "→" },
-    { label: "Training Programs", desc: "Operator and programmer training for your team.", to: "/services/turnkey-solutions", icon: "→" },
-    { label: "Automation Consultation", desc: "Explore automation options for your shop.", to: "/services/automation", icon: "→" },
+    { label: "Training Programs", desc: "Operator and programmer training for your team.", to: "/services/training", icon: "→" },
+    { label: "Preventive Maintenance Plans", desc: "Custom PM programs to prevent unplanned downtime.", to: "/services/preventive-maintenance", icon: "→" },
   ];
 
   return (
@@ -336,53 +336,6 @@ const SupportPage = ({ isVisible }) => {
         </div>
       </section>
 
-      {/* ==================== RESOURCES ==================== */}
-      <section style={{
-        padding: "0 clamp(24px, 5vw, 80px) clamp(60px, 8vw, 80px)",
-      }}>
-        <div style={{ maxWidth: 800, margin: "0 auto", textAlign: "center" }}>
-          <div className="section-label">Resources</div>
-          <h2 style={{
-            fontSize: "clamp(22px, 3vw, 30px)",
-            fontWeight: 800,
-            letterSpacing: -1,
-            marginBottom: 20,
-          }}>
-            Downloads
-          </h2>
-          <Link
-            to="/line-card"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 12,
-              padding: "16px 32px",
-              borderRadius: 12,
-              border: `1px solid ${t.borderPrimary}`,
-              background: t.bgCard,
-              textDecoration: "none",
-              color: "inherit",
-              transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-            }}
-            onMouseOver={(e) => {
-              e.currentTarget.style.borderColor = "#C1203340";
-              e.currentTarget.style.transform = "translateY(-2px)";
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.borderColor = t.borderPrimary;
-              e.currentTarget.style.transform = "translateY(0)";
-            }}
-          >
-            <span style={{ fontSize: 28 }}>📄</span>
-            <div style={{ textAlign: "left" }}>
-              <div style={{ fontSize: 15, fontWeight: 600 }}>CPMT Line Card</div>
-              <div style={{ fontSize: 12, color: t.textTertiary }}>Products, services & industries overview</div>
-            </div>
-            <span style={{ color: "#C12033", fontSize: 18, marginLeft: 8 }}>→</span>
-          </Link>
-        </div>
-      </section>
-
       {/* ==================== CONTACT INFO BAND ==================== */}
       <section style={{
         padding: "clamp(60px, 8vw, 80px) clamp(24px, 5vw, 80px)",
@@ -472,8 +425,8 @@ const SupportPage = ({ isVisible }) => {
             <Link to="/contact" className="cta-primary">
               Contact Support →
             </Link>
-            <Link to="/services/service-and-parts" className="cta-outline">
-              View Service Plans
+            <Link to="/services" className="cta-outline">
+              View All Services
             </Link>
           </div>
         </div>

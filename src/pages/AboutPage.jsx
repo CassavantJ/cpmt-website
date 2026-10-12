@@ -7,42 +7,42 @@ const AboutPage = ({ isVisible }) => {
   const values = [
     {
       title: "Precision First",
-      description: "Every machine we sell, every solution we engineer, and every service call we make is driven by an unwavering commitment to precision and quality.",
+      description: "Every repair we make, every solution we engineer, and every service call we answer is driven by an unwavering commitment to precision and quality.",
       color: "#C12033",
     },
     {
       title: "Customer Partnership",
-      description: "We don't just sell machines — we build lasting partnerships. Your success on the shop floor is our success, and we're with you every step of the way.",
+      description: "We don't just fix machines — we build lasting partnerships. Your success on the shop floor is our success, and we're with you every step of the way.",
       color: "#1A6CFF",
     },
     {
       title: "Technical Excellence",
-      description: "Our factory-trained engineers and technicians bring deep expertise to every project, from initial consultation through installation and ongoing support.",
+      description: "Our factory-trained engineers and technicians bring deep expertise to every job, from first diagnosis through repair and ongoing support.",
       color: "#00C47D",
     },
     {
       title: "Continuous Innovation",
-      description: "Manufacturing never stands still, and neither do we. We stay ahead of industry trends to bring you the latest in CNC technology and automation.",
+      description: "Manufacturing never stands still, and neither do we. We stay ahead of industry trends to keep your CNC equipment running at its best.",
       color: "#FF8A00",
     },
   ];
 
   const milestones = [
-    { year: "Founded", detail: "Cassavant Precision Machine Tools established as an authorized Mazak distributor, committed to delivering world-class CNC solutions." },
+    { year: "Founded", detail: "Cassavant Precision Machine Tools established, committed to delivering world-class CNC machine service and support." },
     { year: "Growth", detail: "Expanded our service capabilities with factory-trained technicians and a dedicated parts department for rapid response." },
-    { year: "Innovation", detail: "Introduced turnkey manufacturing solutions and automation integration, helping customers modernize their production." },
-    { year: "Today", detail: "A full-service partner for CNC machine sales, engineering, automation, and support — serving manufacturers across the region." },
+    { year: "Innovation", detail: "Added application engineering and operator training, helping customers get more from the machines they already own." },
+    { year: "Today", detail: "A full-service partner for CNC machine service, parts, engineering, and support — serving manufacturers across the region." },
   ];
 
   const strengths = [
     { label: "Woman-Owned Business", desc: "Proudly woman-owned and operated, bringing diverse leadership and a partnership-first approach to the CNC industry." },
-    { label: "Authorized Mazak Distributor", desc: "Factory-backed sales, service, and parts for the full Mazak product line." },
     { label: "Factory-Trained Technicians", desc: "Our service team is certified by Mazak to handle everything from routine PM to complex repairs." },
-    { label: "Application Engineering", desc: "Dedicated engineers who analyze your parts and processes to recommend the optimal machine and tooling." },
-    { label: "Turnkey Solutions", desc: "From machine selection to installation, tooling, fixturing, programming, and operator training." },
-    { label: "Automation Integration", desc: "Robot loading, bar feeders, pallet changers, and custom automation to maximize your throughput." },
+    { label: "Application Engineering", desc: "Dedicated engineers who analyze your parts and processes to recommend the optimal tooling and approach." },
     { label: "24/7 Service Support", desc: "Emergency breakdown response and remote diagnostics to minimize your downtime." },
-    { label: "GSA Contract Holder", desc: "Approved GSA contractor, making it easy for federal and government agencies to purchase Mazak CNC equipment and services." },
+    { label: "Genuine OEM Parts", desc: "Genuine Mazak replacement parts in stock, with same-day shipping on critical orders placed before noon." },
+    { label: "Preventive Maintenance Programs", desc: "Custom PM schedules and service contracts that prevent breakdowns and extend machine life." },
+    { label: "Operator Training", desc: "On-site operator and programmer training on your own machines and parts." },
+    { label: "GSA Contract Holder", desc: "Approved GSA contractor, making it easy for federal and government agencies to purchase CNC machine service and parts." },
   ];
 
   return (
@@ -95,7 +95,7 @@ const AboutPage = ({ isVisible }) => {
             margin: "0 auto 36px",
             animation: "fadeUp 0.8s ease-out 0.6s both",
           }}>
-            Cassavant Precision Machine Tools is a woman-owned, authorized Mazak distributor — delivering world-class CNC machines, engineering expertise, and dedicated service to manufacturers who demand the best.
+            Cassavant Precision Machine Tools is a woman-owned CNC machine service company — delivering factory-trained technicians, genuine parts, and engineering expertise to manufacturers who demand the best.
           </p>
           <div style={{
             display: "flex",
@@ -107,8 +107,8 @@ const AboutPage = ({ isVisible }) => {
             <Link to="/contact" className="cta-primary">
               Get in Touch →
             </Link>
-            <Link to="/machines" className="cta-outline">
-              Explore Machines
+            <Link to="/services" className="cta-outline">
+              Our Services
             </Link>
           </div>
         </div>
@@ -150,14 +150,14 @@ const AboutPage = ({ isVisible }) => {
                 lineHeight: 1.8,
                 marginBottom: 20,
               }}>
-                At Cassavant Precision Machine Tools, we believe that exceptional manufacturing starts with the right partner. We go beyond selling machines — we deliver complete solutions that help your shop run faster, cut more accurately, and grow more profitably.
+                At Cassavant Precision Machine Tools, we believe that exceptional manufacturing starts with the right partner. We go beyond fixing machines — we deliver complete service solutions that help your shop run faster, cut more accurately, and grow more profitably.
               </p>
               <p style={{
                 fontSize: 17,
                 color: t.textSecondary,
                 lineHeight: 1.8,
               }}>
-                As a woman-owned business and authorized Mazak distributor, we bring the full power of Mazak's world-leading CNC technology to your shop floor, backed by our own team of factory-trained engineers and technicians who understand the demands of modern manufacturing.
+                As a woman-owned business, we bring a team of factory-trained engineers and technicians to your shop floor — people who understand the demands of modern manufacturing and keep your Mazak CNC equipment accurate, reliable, and productive.
               </p>
             </div>
 
@@ -168,7 +168,7 @@ const AboutPage = ({ isVisible }) => {
               gap: 20,
             }}>
               {[
-                { value: "100%", label: "Mazak Authorized" },
+                { value: "100%", label: "Dedicated Service" },
                 { value: "WBE", label: "Woman-Owned Business" },
                 { value: "24/7", label: "Service Support" },
                 { value: "Expert", label: "Application Engineering" },
@@ -465,7 +465,7 @@ const AboutPage = ({ isVisible }) => {
               maxWidth: 620,
               margin: "16px auto 0",
             }}>
-              We provide Mazak CNC machine sales, service, and support across the following territories.
+              We provide CNC machine service, parts, and support across the following territories.
             </p>
           </div>
 
@@ -538,8 +538,8 @@ const AboutPage = ({ isVisible }) => {
             letterSpacing: -1,
             marginBottom: 16,
           }}>
-            Ready to elevate your{" "}
-            <span style={{ color: "#C12033" }}>manufacturing?</span>
+            Ready to maximize your{" "}
+            <span style={{ color: "#C12033" }}>uptime?</span>
           </h2>
           <p style={{
             fontSize: 17,
@@ -548,14 +548,14 @@ const AboutPage = ({ isVisible }) => {
             maxWidth: 560,
             margin: "0 auto 32px",
           }}>
-            Whether you're looking for a new machine, need service on your existing equipment, or want to explore automation — our team is here to help.
+            Whether you need an emergency repair, a preventive maintenance plan, or parts for your equipment — our team is here to help.
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <Link to="/contact" className="cta-primary">
               Contact Us →
             </Link>
-            <Link to="/machines" className="cta-outline">
-              View Machines
+            <Link to="/services" className="cta-outline">
+              View Services
             </Link>
           </div>
         </div>

@@ -24,10 +24,10 @@ const ServicesPage = ({ isVisible }) => {
         <div style={{ textAlign: "center", marginBottom: 64 }}>
           <div className="section-label">What We Do</div>
           <h2 style={{ fontSize: "clamp(34px, 5vw, 56px)", fontWeight: 800, letterSpacing: -2 }}>
-            End-to-End <span style={{ color: "#C12033" }}>Solutions</span>
+            Complete Machine <span style={{ color: "#C12033" }}>Service</span>
           </h2>
           <p style={{ color: t.textTertiary, maxWidth: 540, margin: "16px auto 0", fontSize: 16, lineHeight: 1.7 }}>
-            From initial consultation to ongoing support — we're your partner through every step of the manufacturing process.
+            From emergency repairs to preventive maintenance, parts, and training — everything you need to keep your machines productive.
           </p>
         </div>
 

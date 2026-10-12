@@ -1,93 +1,21 @@
 {
   "services": [
     {
-      "slug": "machine-sales",
-      "icon": "◆",
-      "image": "/images/services/machine-sales.png",
-      "title": "Machine Sales",
-      "desc": "New & pre-owned Mazak CNC machines. Expert consultation to match the right machine to your application.",
-      "color": "#C12033",
-      "tagline": "The right machine for every application",
-      "description": "As an authorized Mazak distributor, we offer the full range of Mazak CNC machine tools — from compact turning centers to large-capacity multi-tasking machines. Our sales team works closely with your engineering staff to evaluate your applications, recommend the ideal machine configuration, and ensure a smooth purchase process.",
-      "features": [
-        "Full Mazak product line — turning, milling, multi-tasking, 5-axis, and automation",
-        "New and certified pre-owned machines available",
-        "Application-based machine selection with engineering consultation",
-        "Demo cuts and test parts at our technology center",
-        "Trade-in evaluations on your existing equipment",
-        "Delivery coordination and installation support"
-      ],
-      "process": [
-        { "step": "Consultation", "detail": "We review your parts, materials, tolerances, and production volumes to understand your needs." },
-        { "step": "Recommendation", "detail": "Our team presents machine options with specifications, pricing, and ROI analysis." },
-        { "step": "Demo & Validation", "detail": "See your parts run on the recommended machine at our technology center." },
-        { "step": "Delivery & Install", "detail": "Coordinated delivery, rigging, installation, and power-up at your facility." }
-      ]
-    },
-    {
-      "slug": "turnkey-solutions",
-      "icon": "◇",
-      "image": "/images/services/turnkey-solutions.webp",
-      "title": "Turnkey Solutions",
-      "desc": "Complete packages: tooling, fixturing, programming, and training. Walk in, press cycle start.",
-      "color": "#C12033",
-      "tagline": "Walk in. Press cycle start.",
-      "description": "A turnkey solution means your machine arrives ready to produce parts from day one. We handle everything — tooling selection, fixture design, CNC programming, process prove-out, and operator training. Your team walks up to the machine, loads a part, and presses cycle start.",
-      "features": [
-        "Complete tooling packages selected for your specific applications",
-        "Custom fixture design and manufacturing",
-        "CNC program development and optimization",
-        "Process prove-out with test cuts and cycle time verification",
-        "Operator and programmer training at your facility",
-        "Documentation package with setup sheets and tool lists"
-      ],
-      "process": [
-        { "step": "Part Analysis", "detail": "We study your drawings, materials, tolerances, and production requirements." },
-        { "step": "Solution Design", "detail": "Our engineers design the complete package — tooling, fixtures, programs, and process." },
-        { "step": "Prove-Out", "detail": "We run your parts, verify quality, and optimize cycle times before delivery." },
-        { "step": "Training & Handoff", "detail": "On-site training for your operators and programmers with full documentation." }
-      ]
-    },
-    {
-      "slug": "automation",
-      "icon": "○",
-      "image": "/images/services/automation.jpg",
-      "title": "Automation",
-      "desc": "Robotic cells, pallet systems, bar feeders, and custom automation to maximize spindle uptime.",
-      "color": "#C12033",
-      "tagline": "Maximize spindle uptime, minimize labor dependency",
-      "description": "Automation is the key to competitiveness in modern manufacturing. We design and integrate robotic loading cells, pallet pool systems, bar feeders, gantry loaders, and custom automation solutions that keep your machines running — even when your operators go home.",
-      "features": [
-        "Robotic machine tending cells with vision systems",
-        "Multi-pallet pool systems for horizontal and 5-axis machines",
-        "Bar feeder integration for turning centers",
-        "Gantry loaders for high-volume production",
-        "Conveyor and part handling systems",
-        "Lights-out manufacturing consultation and implementation"
-      ],
-      "process": [
-        { "step": "Assessment", "detail": "We evaluate your current workflow, part mix, and production goals." },
-        { "step": "System Design", "detail": "Our automation team designs the cell layout, robot programming, and integration plan." },
-        { "step": "Integration", "detail": "We install, program, and debug the complete automation system at your facility." },
-        { "step": "Optimization", "detail": "Ongoing support to fine-tune cycle times, uptime, and throughput." }
-      ]
-    },
-    {
-      "slug": "service-and-parts",
+      "slug": "field-service",
       "icon": "□",
-      "image": "/images/services/service-and-parts.jpg",
-      "title": "Service & Parts",
-      "desc": "Factory-trained technicians. 24/7 emergency support. Preventive maintenance programs.",
+      "image": "/images/support/machine-servicing.jpeg",
+      "title": "Field Service & Repair",
+      "desc": "Factory-trained technicians for on-site diagnostics and repair. 24/7 emergency breakdown response.",
       "color": "#C12033",
       "tagline": "Keep your machines running at peak performance",
-      "description": "Downtime costs money. Our factory-trained service technicians are available 24/7 for emergency repairs, and our preventive maintenance programs help you avoid unplanned downtime altogether. We stock genuine Mazak parts and can diagnose issues remotely to get you back in production fast.",
+      "description": "Downtime costs money. When a machine goes down, our factory-trained service technicians respond fast — on-site or remotely — to diagnose the problem and get you back in production. We handle mechanical, electrical, and CNC control repairs using genuine OEM parts.",
       "features": [
         "Factory-trained and Mazak-certified service technicians",
         "24/7 emergency service hotline",
-        "Preventive maintenance programs and service contracts",
-        "Genuine Mazak OEM replacement parts in stock",
-        "Remote diagnostics and troubleshooting support",
-        "Spindle repair and rebuild services"
+        "On-site and remote diagnostics",
+        "Mechanical, electrical, and CNC control repairs",
+        "Spindle repair and rebuild services",
+        "Genuine Mazak OEM replacement parts"
       ],
       "process": [
         { "step": "Contact Us", "detail": "Call our service hotline or submit a request online — 24/7 availability." },
@@ -97,8 +25,80 @@
       ]
     },
     {
-      "slug": "engineering",
+      "slug": "preventive-maintenance",
+      "icon": "◇",
+      "image": "/images/support/preventive-maintenance.jpg",
+      "title": "Preventive Maintenance",
+      "desc": "Custom PM programs and service contracts that prevent unplanned downtime and extend machine life.",
+      "color": "#C12033",
+      "tagline": "Stop breakdowns before they start",
+      "description": "The cheapest repair is the one you never need. Our technicians build a preventive maintenance schedule around your machines, run time, and production demands — then inspect, service, and report on every visit so small issues never become costly breakdowns.",
+      "features": [
+        "Custom PM schedules for each machine",
+        "Service contracts for a single machine or your entire shop",
+        "Inspection checklists and written reports",
+        "Fluid analysis and wear monitoring",
+        "Early detection of worn components",
+        "Extend machine life and maintain accuracy"
+      ],
+      "process": [
+        { "step": "Machine Review", "detail": "We review your equipment, run hours, service history, and production demands." },
+        { "step": "Custom Schedule", "detail": "We build a PM plan with service intervals tailored to each machine." },
+        { "step": "Scheduled Visits", "detail": "Our technicians inspect and service your machines on a planned schedule." },
+        { "step": "Reporting", "detail": "You receive a written report with findings and recommendations after every visit." }
+      ]
+    },
+    {
+      "slug": "parts",
+      "icon": "○",
+      "image": "/images/support/parts-accessories.png",
+      "title": "Parts & Accessories",
+      "desc": "Genuine Mazak OEM parts in stock. Critical orders placed before noon ship same day.",
+      "color": "#C12033",
+      "tagline": "The right part, right when you need it",
+      "description": "A machine-down situation is no time to wait on parts. We stock genuine Mazak OEM replacement parts, ship critical orders placed before noon the same day, and help you identify the exact component your machine needs.",
+      "features": [
+        "Genuine Mazak OEM replacement parts",
+        "Same-day shipping on critical orders placed before noon",
+        "Spindle components and drives",
+        "Tooling and workholding accessories",
+        "Part identification help from our service team",
+        "Installation by our technicians when you need it"
+      ],
+      "process": [
+        { "step": "Request", "detail": "Call or submit a request with your machine model, serial number, and the part you need." },
+        { "step": "Identify", "detail": "Our team confirms the correct part number and checks availability." },
+        { "step": "Ship", "detail": "Critical orders placed before noon ship the same day." },
+        { "step": "Install", "detail": "Install it yourself, or have one of our technicians install it for you." }
+      ]
+    },
+    {
+      "slug": "technical-support",
       "icon": "△",
+      "image": "/images/services/turnkey-solutions.webp",
+      "title": "Technical Support",
+      "desc": "Remote diagnostics and troubleshooting help from our service and engineering team.",
+      "color": "#C12033",
+      "tagline": "Expert help without waiting on a site visit",
+      "description": "Many machine issues can be diagnosed — and often solved — without waiting for a technician to arrive. Our team walks your operators through troubleshooting, reviews alarms and symptoms, and pinpoints the problem so that if a visit is needed, the technician arrives with the right parts.",
+      "features": [
+        "Phone and remote troubleshooting support",
+        "Alarm and error code diagnosis",
+        "CNC control and parameter support",
+        "Program and setup troubleshooting",
+        "Right parts on the first visit when on-site repair is needed",
+        "24/7 emergency service hotline"
+      ],
+      "process": [
+        { "step": "Call In", "detail": "Contact us with your machine model and a description of the issue." },
+        { "step": "Troubleshoot", "detail": "We work through alarms, symptoms, and diagnostics with your team." },
+        { "step": "Resolve", "detail": "Many issues are fixed remotely; if not, we schedule a technician with the right parts." },
+        { "step": "Prevent", "detail": "We recommend adjustments or maintenance to keep it from happening again." }
+      ]
+    },
+    {
+      "slug": "engineering",
+      "icon": "▽",
       "image": "/images/services/engineering.png",
       "title": "Engineering",
       "desc": "Application engineering, process optimization, and custom solutions for complex manufacturing challenges.",
@@ -121,28 +121,27 @@
       ]
     },
     {
-      "slug": "financing",
-      "icon": "▽",
-      "image": "/images/services/financing.jpg",
-      "detailImage": "/images/services/financing2.webp",
-      "title": "Financing",
-      "desc": "Flexible, competitive financing through Mazak Capital Equipment Financing (MCEF) — quick approvals, leasing, loans, and customized programs.",
+      "slug": "training",
+      "icon": "◆",
+      "image": "/images/services/service-and-parts.jpg",
+      "title": "Training",
+      "desc": "Operator and programmer training at your facility to get more out of the machines you already own.",
       "color": "#C12033",
-      "tagline": "Powered by Mazak Capital Equipment Financing (MCEF)",
-      "description": "Through Mazak Capital Equipment Financing (MCEF), we offer flexible, timely, and competitive financing for companies of all sizes. As your authorized Mazak distributor, we provide seamless one-stop purchasing with direct access to delivery and installation schedules. MCEF approvals often come within 24 hours, and every financing program is customized to your specific needs — preserving your bank credit lines for operational growth.",
+      "tagline": "Get more out of the machines you already own",
+      "description": "A machine is only as productive as the people running it. We train your operators and programmers on your own equipment, at your facility — covering safe operation, setup, CNC programming, and routine machine care so your team works faster and with more confidence.",
       "features": [
-        "Quick approvals, often within 24 hours",
-        "Leasing programs and loan options",
-        "Section 179 tax deduction options",
-        "Customized programs tailored to your business",
-        "Preserves bank credit lines for operational growth",
-        "0% financing available on select Mazak models"
+        "Operator and programmer training at your facility",
+        "Hands-on training on your own machines and parts",
+        "CNC programming and setup best practices",
+        "Daily maintenance and machine care",
+        "Setup sheets and documentation for your team",
+        "Refresher training for new hires"
       ],
       "process": [
-        { "step": "Consultation", "detail": "We discuss your budget, cash flow needs, and acquisition timeline." },
-        { "step": "Application", "detail": "Simple application through MCEF with fast credit decisions — often within 24 hours." },
-        { "step": "Custom Program", "detail": "MCEF builds a financing structure tailored to your situation — leasing, loans, or custom terms." },
-        { "step": "Acquisition", "detail": "Finalize terms and coordinate seamless machine delivery and installation." }
+        { "step": "Skills Review", "detail": "We assess your team's experience and the machines they run." },
+        { "step": "Custom Plan", "detail": "We build a training plan around your equipment, parts, and goals." },
+        { "step": "Hands-On Training", "detail": "On-site sessions on your machines, using your own parts." },
+        { "step": "Follow-Up", "detail": "Documentation and follow-up support as your team puts it into practice." }
       ]
     }
   ]

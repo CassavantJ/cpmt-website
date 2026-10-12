@@ -45,11 +45,11 @@ const ContactPage = ({ isVisible }) => {
           <div>
             <div className="section-label">Get In Touch</div>
             <h2 style={{ fontSize: "clamp(34px, 5vw, 52px)", fontWeight: 800, letterSpacing: -2, marginBottom: 20 }}>
-              Let's Find Your<br />
-              <span style={{ color: "#C12033" }}>Next Machine</span>
+              Let's Get You<br />
+              <span style={{ color: "#C12033" }}>Back Running</span>
             </h2>
             <p style={{ color: t.textTertiary, fontSize: 16, lineHeight: 1.7, marginBottom: 40 }}>
-              Whether you're quoting a single machine or outfitting an entire facility, our team is ready to help.
+              Whether it's an emergency repair, a parts order, or a preventive maintenance plan, our service team is ready to help.
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -125,18 +125,18 @@ const ContactPage = ({ isVisible }) => {
                 style={{ cursor: "pointer" }}
               >
                 <option value="general">General Inquiry</option>
-                <option value="new-machine">New Machine Quote</option>
-                <option value="used-machine">Pre-Owned Machine</option>
                 <option value="service">Service & Repair</option>
-                <option value="automation">Automation Solutions</option>
-                <option value="financing">Financing</option>
+                <option value="parts">Parts</option>
+                <option value="maintenance">Preventive Maintenance</option>
+                <option value="technical-support">Technical Support</option>
+                <option value="training">Engineering & Training</option>
               </select>
             </div>
             <div style={{ marginBottom: 24 }}>
               <label style={{ fontSize: 12, color: t.textTertiary, fontFamily: "'Space Mono', monospace", letterSpacing: 1, display: "block", marginBottom: 6 }}>MESSAGE</label>
               <textarea
                 className="input-field"
-                placeholder="Tell us about your application..."
+                placeholder="Tell us about your machine (model, serial number) and what you need..."
                 rows={4}
                 style={{ resize: "vertical", fontFamily: "'Outfit', sans-serif" }}
                 value={contactForm.message}

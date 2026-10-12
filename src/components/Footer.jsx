@@ -6,25 +6,14 @@ const Footer = () => {
 
   const columns = [
     {
-      title: "Machines",
-      links: [
-        { label: "All Machines", to: "/machines" },
-        { label: "Multi-Tasking", to: "/machines/category/multitasking" },
-        { label: "5-Axis", to: "/machines/category/5axis" },
-        { label: "Turning Centers", to: "/machines/category/turning" },
-        { label: "Vertical Centers", to: "/machines/category/vertical" },
-        { label: "Horizontal Centers", to: "/machines/category/horizontal" },
-      ],
-    },
-    {
       title: "Services",
       links: [
-        { label: "Machine Sales", to: "/services/machine-sales" },
-        { label: "Turnkey Solutions", to: "/services/turnkey-solutions" },
-        { label: "Automation", to: "/automation" },
-        { label: "Service & Parts", to: "/services/service-and-parts" },
+        { label: "Field Service & Repair", to: "/services/field-service" },
+        { label: "Preventive Maintenance", to: "/services/preventive-maintenance" },
+        { label: "Parts & Accessories", to: "/services/parts" },
+        { label: "Technical Support", to: "/services/technical-support" },
         { label: "Engineering", to: "/services/engineering" },
-        { label: "Financing", to: "/services/financing" },
+        { label: "Training", to: "/services/training" },
       ],
     },
     {
@@ -34,8 +23,7 @@ const Footer = () => {
         { label: "Industries", to: "/industries" },
         { label: "Support", to: "/support" },
         { label: "Contact", to: "/contact" },
-        { label: "Request a Quote", to: "/contact" },
-        { label: "Line Card", to: "/line-card" },
+        { label: "Request Service", to: "/contact" },
       ],
     },
   ];
@@ -59,7 +47,7 @@ const Footer = () => {
               </Link>
             </div>
             <p style={{ color: t.textMuted, fontSize: 14, lineHeight: 1.7, maxWidth: 280 }}>
-              Your authorized Mazak distributor for CNC machine tools, automation, and manufacturing solutions. GSA contract holder.
+              Factory-trained CNC machine service, repair, parts, and preventive maintenance. GSA contract holder.
             </p>
           </div>
 

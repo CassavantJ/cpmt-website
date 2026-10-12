@@ -12,56 +12,56 @@ const IndustriesPage = ({ isVisible }) => {
       icon: "✈",
       stat: "AS9100",
       image: "/images/industries/aerospace.png",
-      description: "From turbine blades to structural components, aerospace manufacturing demands extreme precision and traceability. Our Mazak multi-tasking and 5-axis machines deliver the tight tolerances and complex geometries required for flight-critical parts.",
-      highlights: ["AS9100 certified workflows", "5-axis simultaneous machining", "Complex alloy expertise (titanium, Inconel)", "Full traceability & documentation"],
+      description: "From turbine blades to structural components, aerospace manufacturing demands extreme precision and traceability. We keep your multi-tasking and 5-axis machines holding the tight tolerances flight-critical parts require — with documented service your quality system can rely on.",
+      highlights: ["5-axis & multi-tasking machine service", "Documented service reports", "Complex alloy application support", "Preventive maintenance programs"],
     },
     {
       name: "Automotive",
       icon: "🏎",
       stat: "IATF 16949",
       image: "/images/industries/automotive.png",
-      description: "High-volume production with zero-defect expectations. Whether you're machining engine blocks, transmission housings, or EV components, our turning and machining centers deliver the cycle times and consistency automotive suppliers demand.",
-      highlights: ["IATF 16949 compliance support", "High-volume production cells", "Automated loading & unloading", "Statistical process control"],
+      description: "High-volume production with zero-defect expectations. Whether you're machining engine blocks, transmission housings, or EV components, every hour of downtime counts. Our service team keeps your turning and machining centers running at the cycle times and consistency automotive suppliers demand.",
+      highlights: ["24/7 emergency breakdown response", "Preventive maintenance programs", "Cycle time optimization", "Same-day critical parts shipping"],
     },
     {
       name: "Medical",
       icon: "⚕",
       stat: "ISO 13485",
       image: "/images/industries/medical.png",
-      description: "Implants, surgical instruments, and diagnostic equipment require surfaces and tolerances that leave no margin for error. Our precision machining solutions meet the stringent demands of the medical device industry.",
-      highlights: ["ISO 13485 compatible processes", "Micro-machining capabilities", "Biocompatible material expertise", "Cleanroom-ready surface finishes"],
+      description: "Implants, surgical instruments, and diagnostic equipment require surfaces and tolerances that leave no margin for error. We keep your machines maintained and accurate so they meet the stringent demands of the medical device industry.",
+      highlights: ["Inspection checklists & reports", "Accuracy-focused maintenance", "Surface finish troubleshooting", "Application engineering support"],
     },
     {
       name: "Defense & Government",
       icon: "🛡",
       stat: "ITAR",
       image: "/images/industries/defense.png",
-      description: "Mission-critical components for land, sea, and air platforms. Our machines handle the hard metals, complex geometries, and security requirements that defense contractors face every day.",
-      highlights: ["ITAR registered & compliant", "Hard metal machining", "Large-envelope 5-axis capability", "Secure supply chain support"],
+      description: "Mission-critical components for land, sea, and air platforms. We help defense contractors keep the machines that cut hard metals and complex geometries running reliably — and as a GSA contract holder, we make service easy to procure.",
+      highlights: ["GSA contract holder", "Hard metal application support", "5-axis machine service", "Spindle repair & rebuild"],
     },
     {
       name: "Energy & Oil/Gas",
       icon: "⚡",
       stat: "API",
       image: "/images/industries/energy.png",
-      description: "From downhole tools to turbine components, the energy sector requires machines that can handle large parts, tough materials, and 24/7 production schedules. Our heavy-duty turning and milling solutions are built for the job.",
-      highlights: ["API standard compliance", "Large-part turning capacity", "Heavy-duty cutting performance", "Automation for lights-out operation"],
+      description: "From downhole tools to turbine components, the energy sector runs large parts, tough materials, and 24/7 production schedules — and that's hard on machines. Our technicians keep heavy-duty turning and milling equipment up and running.",
+      highlights: ["24/7 emergency service hotline", "Heavy-duty machine repair", "Spindle repair & rebuild", "Preventive maintenance programs"],
     },
     {
       name: "Semiconductors",
       icon: "🔬",
       stat: "ISO 14644",
       image: "/images/industries/semiconductors.png",
-      description: "Semiconductor manufacturing equipment demands ultra-precise components with mirror-like surface finishes and sub-micron tolerances. Our high-speed machining centers and Swiss-type turning machines produce the critical parts that keep fabs running — from vacuum chamber components to wafer handling assemblies.",
-      highlights: ["Ultra-precision surface finishes", "High-speed aluminum machining", "Cleanroom-compatible components", "Complex multi-feature parts in single setup"],
+      description: "Semiconductor manufacturing equipment demands ultra-precise components with mirror-like surface finishes and tight tolerances — from vacuum chamber components to wafer handling assemblies. We keep the high-speed machining and Swiss-type turning equipment that makes them precise and productive.",
+      highlights: ["Accuracy-focused maintenance", "Surface finish troubleshooting", "High-speed machine service", "Application engineering support"],
     },
     {
       name: "General Manufacturing",
       icon: "🏭",
       stat: "ISO 9001",
       image: "/images/industries/general.png",
-      description: "Job shops and contract manufacturers need versatility, quick changeovers, and reliable uptime. Our full range of Mazak machining centers and turning centers helps general manufacturers stay competitive and profitable.",
-      highlights: ["ISO 9001 quality systems", "Quick-change tooling solutions", "Flexible automation options", "Training & application support"],
+      description: "Job shops and contract manufacturers need versatility, quick changeovers, and reliable uptime. Our service, parts, and training help general manufacturers get the most from their machining and turning centers and stay competitive.",
+      highlights: ["Field service & repair", "Genuine OEM parts", "Operator & programmer training", "Technical support"],
     },
   ];
 
@@ -117,7 +117,7 @@ const IndustriesPage = ({ isVisible }) => {
             margin: "0 auto 36px",
             animation: "fadeUp 0.8s ease-out 0.6s both",
           }}>
-            We understand that every industry has unique manufacturing challenges — from the materials you cut to the certifications you carry. Our Mazak machines and engineering expertise are tailored to meet your exact requirements.
+            We understand that every industry has unique manufacturing challenges — from the materials you cut to the certifications you carry. Our service and engineering expertise is tailored to keep your machines meeting your exact requirements.
           </p>
           <div style={{ animation: "fadeUp 0.8s ease-out 0.8s both" }}>
             <Link to="/contact" className="cta-primary">
@@ -304,14 +304,14 @@ const IndustriesPage = ({ isVisible }) => {
             maxWidth: 580,
             margin: "0 auto 36px",
           }}>
-            Our application engineers work across dozens of sectors. Whatever you're machining, we'll find the right Mazak solution for your shop.
+            Our technicians and application engineers work across dozens of sectors. Whatever you're machining, we'll keep your shop running.
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <Link to="/contact" className="cta-primary">
               Talk to an Engineer →
             </Link>
-            <Link to="/machines" className="cta-outline">
-              View Machines
+            <Link to="/services" className="cta-outline">
+              View Services
             </Link>
           </div>
         </div>
