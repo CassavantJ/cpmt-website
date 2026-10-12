@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { LuArrowRight } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import Breadcrumbs from "../components/Breadcrumbs";
+import CTABand from "../components/CTABand";
+import NotFoundPage from "./NotFoundPage";
 import machineData from "../machines.json";
 
 // Fallback spec columns if not defined in JSON
@@ -36,6 +41,7 @@ const MachineCategoryPage = () => {
 
   const category = machineData.categories.find((c) => c.id === categoryId);
   const allCategoryMachines = machineData.machines.filter((m) => m.category === categoryId);
+  useDocumentTitle(category && category.id !== "all" ? `${category.label} Machines` : "Category Not Found");
 
   const otherCategories = machineData.categories.filter(
     (c) => c.id !== "all" && c.id !== categoryId
@@ -49,20 +55,11 @@ const MachineCategoryPage = () => {
 
   if (!category || category.id === "all") {
     return (
-      <section style={{
-        padding: "200px clamp(24px, 5vw, 80px) 100px",
-        textAlign: "center",
-        maxWidth: 600,
-        margin: "0 auto",
-      }}>
-        <h1 style={{ fontSize: 48, fontWeight: 800, marginBottom: 16 }}>Category Not Found</h1>
-        <p style={{ color: t.textSecondary, fontSize: 16, marginBottom: 32 }}>
-          The machine category you're looking for doesn't exist.
-        </p>
-        <Link to="/machines" className="cta-primary">
-          ← Back to All Machines
-        </Link>
-      </section>
+      <NotFoundPage
+        title="Category not found"
+        message="The machine category you're looking for doesn't exist."
+        backLink={{ label: "Back to All Machines", to: "/machines" }}
+      />
     );
   }
 
@@ -94,21 +91,10 @@ const MachineCategoryPage = () => {
         maxWidth: 1600,
         margin: "0 auto",
       }}>
-        <nav style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          marginBottom: 40,
-          fontSize: 13,
-          fontFamily: "'Space Mono', monospace",
-          animation: "fadeUp 0.6s ease-out 0.1s both",
-        }}>
-          <Link to="/machines" style={{ color: t.textTertiary, textDecoration: "none" }}>
-            Machines
-          </Link>
-          <span style={{ color: t.textTertiary }}>→</span>
-          <span style={{ color: "#C12033" }}>{category.label}</span>
-        </nav>
+        <Breadcrumbs
+          items={[{ label: "Machines", to: "/machines" }, { label: category.label }]}
+          style={{ marginBottom: 40, animation: "fadeUp 0.6s ease-out 0.1s both" }}
+        />
 
         <div style={{
           display: "flex",
@@ -173,7 +159,7 @@ const MachineCategoryPage = () => {
 
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link to="/contact" className="cta-primary">
-                Request a Quote →
+                Request a Quote <LuArrowRight size={18} />
               </Link>
               <Link to="/machines" className="cta-outline">
                 View All Machines
@@ -226,12 +212,14 @@ const MachineCategoryPage = () => {
                     textTransform: "uppercase",
                     color: "#C12033",
                     fontWeight: 700,
-                    whiteSpace: "nowrap",
+                    lineHeight: 1.5,
+                    minWidth: 0,
                   }}>
                     {group.label}
                   </div>
                   <div style={{
                     flex: 1,
+                    minWidth: 32,
                     height: 1,
                     background: `linear-gradient(90deg, rgba(193,32,51,0.3), transparent)`,
                   }} />
@@ -239,10 +227,10 @@ const MachineCategoryPage = () => {
               )}
 
               {/* Spec Table */}
-              <div style={{
+              <div className="table-scroll" style={{
                 borderRadius: 12,
                 border: `1px solid ${t.borderPrimary}`,
-                overflow: "hidden",
+                "--cols": cols.length + 2,
               }}>
                 {/* Table Header */}
                 <div style={{
@@ -552,45 +540,13 @@ const MachineCategoryPage = () => {
         </div>
       </section>
 
-      {/* ==================== BOTTOM CTA ==================== */}
-      <section style={{
-        padding: "clamp(80px, 10vw, 120px) clamp(24px, 5vw, 80px)",
-        background: t.ctaGradient,
-      }}>
-        <div style={{
-          maxWidth: 800,
-          margin: "0 auto",
-          textAlign: "center",
-        }}>
-          <div className="section-label">Get Started</div>
-          <h2 style={{
-            fontSize: "clamp(26px, 4vw, 44px)",
-            fontWeight: 800,
-            letterSpacing: -1,
-            marginBottom: 16,
-          }}>
-            Ready to explore {category.label}{" "}
-            <span style={{ color: "#C12033" }}>machines?</span>
-          </h2>
-          <p style={{
-            fontSize: 17,
-            color: t.textSecondary,
-            lineHeight: 1.7,
-            maxWidth: 560,
-            margin: "0 auto 32px",
-          }}>
-            Our team can help you configure the right machine, tooling, and automation for your application.
-          </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link to="/contact" className="cta-primary">
-              Get a Quote →
-            </Link>
-            <Link to="/machines" className="cta-outline">
-              View All Machines
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTABand
+        eyebrow="Get Started"
+        title={<>Ready to explore {category.label} <span style={{ color: "#E8475A" }}>machines?</span></>}
+        description="Our team can help you configure the right machine, tooling, and automation for your application."
+        primary={{ label: "Get a Quote", to: "/contact?interest=new-machine" }}
+        secondary={{ label: "View All Machines", to: "/machines" }}
+      />
     </>
   );
 };

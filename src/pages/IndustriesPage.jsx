@@ -1,8 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { LuArrowRight, LuCircleCheck } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import PageHero from "../components/PageHero";
+import CTABand from "../components/CTABand";
 
 const IndustriesPage = ({ isVisible }) => {
+  useDocumentTitle("Industries");
   const { t } = useTheme();
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
@@ -65,257 +70,154 @@ const IndustriesPage = ({ isVisible }) => {
     },
   ];
 
+  const anchorId = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
   return (
     <>
-      {/* ==================== HERO BANNER ==================== */}
-      <section style={{
-        padding: "160px clamp(24px, 5vw, 80px) clamp(60px, 8vw, 100px)",
-        textAlign: "center",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        <div style={{
-          position: "absolute",
-          top: "20%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: 600,
-          height: 600,
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(232,55,42,0.08), transparent 70%)",
-          pointerEvents: "none",
-        }} />
-
-        <div style={{ maxWidth: 900, margin: "0 auto", position: "relative", zIndex: 1 }}>
-          <div className="section-label" style={{ animation: "fadeUp 0.8s ease-out 0.2s both" }}>
-            Industries We Serve
-          </div>
-          <h1 style={{
-            fontSize: "clamp(38px, 6vw, 68px)",
-            fontWeight: 900,
-            letterSpacing: -2,
-            lineHeight: 1.1,
-            marginBottom: 20,
-            animation: "fadeUp 0.8s ease-out 0.4s both",
-          }}>
-            Precision Solutions for{" "}
-            <span style={{
-              background: "linear-gradient(135deg, #C12033, #E8475A)",
-              backgroundClip: "text",
-              WebkitBackgroundClip: "text",
-              color: "transparent",
-              WebkitTextFillColor: "transparent",
-            }}>
-              Every Sector
-            </span>
-          </h1>
-          <p style={{
-            fontSize: "clamp(16px, 2vw, 20px)",
-            color: t.textSecondary,
-            lineHeight: 1.7,
-            maxWidth: 620,
-            margin: "0 auto 36px",
-            animation: "fadeUp 0.8s ease-out 0.6s both",
-          }}>
-            We understand that every industry has unique manufacturing challenges — from the materials you cut to the certifications you carry. Our service and engineering expertise is tailored to keep your machines meeting your exact requirements.
-          </p>
-          <div style={{ animation: "fadeUp 0.8s ease-out 0.8s both" }}>
-            <Link to="/contact" className="cta-primary">
-              Request Information →
-            </Link>
-          </div>
+      <PageHero
+        breadcrumbs={[{ label: "Industries" }]}
+        eyebrow="Industries We Serve"
+        title={<>Precision Solutions for <span className="red-accent">Every Sector</span></>}
+        description="We understand that every industry has unique manufacturing challenges — from the materials you cut to the certifications you carry. Our service and engineering expertise is tailored to keep your machines meeting your exact requirements."
+        actions={<Link to="/contact" className="cta-primary">Request Information <LuArrowRight size={18} /></Link>}
+      >
+        {/* Jump links to each industry */}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 40, animation: "fadeUp 0.7s ease-out 0.45s both" }}>
+          {industries.map((ind) => (
+            <a key={ind.name} href={`#${anchorId(ind.name)}`} className="cat-btn" style={{ textDecoration: "none" }}>
+              {ind.name}
+            </a>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       {/* ==================== INDUSTRY SECTIONS ==================== */}
-      <section id="industries" data-animate style={{
-        maxWidth: 1600,
-        margin: "0 auto",
-        padding: "0 clamp(24px, 5vw, 80px) clamp(80px, 10vw, 140px)",
-      }}>
-        <div style={{
+      <section id="industries" data-animate style={{ padding: "clamp(64px, 8vw, 112px) 0 0" }}>
+        <div className="container" style={{
           opacity: isVisible("industries") ? 1 : 0,
           transform: isVisible("industries") ? "translateY(0)" : "translateY(40px)",
           transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
           display: "flex",
           flexDirection: "column",
-          gap: "clamp(48px, 8vw, 80px)",
+          gap: "clamp(24px, 4vw, 40px)",
         }}>
           {industries.map((ind, i) => {
             const isReversed = i % 2 === 1;
             const isHovered = hoveredIndex === i;
 
             return (
-              <div
+              <article
                 key={ind.name}
+                id={anchorId(ind.name)}
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 style={{
+                  scrollMarginTop: 100,
                   display: "flex",
                   flexDirection: isReversed ? "row-reverse" : "row",
-                  gap: "clamp(32px, 5vw, 64px)",
+                  gap: "clamp(28px, 5vw, 64px)",
                   alignItems: "center",
-                  padding: "clamp(24px, 4vw, 48px)",
-                  borderRadius: 16,
-                  border: `1px solid ${t.borderPrimary}`,
+                  padding: "clamp(16px, 2vw, 24px)",
+                  borderRadius: 24,
+                  border: `1px solid ${isHovered ? t.accentBorder : t.borderPrimary}`,
                   background: t.bgCard,
                   transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-                  boxShadow: isHovered ? "0 8px 32px rgba(0,0,0,0.08)" : "none",
+                  boxShadow: isHovered ? t.shadowCardHover : t.shadowCard,
                   flexWrap: "wrap",
                 }}
               >
                 {/* Industry image */}
                 <div style={{
-                  flex: "1 1 340px",
-                  minHeight: 260,
-                  borderRadius: 12,
+                  flex: "1 1 360px",
+                  minHeight: 300,
+                  alignSelf: "stretch",
+                  borderRadius: 16,
                   overflow: "hidden",
                   position: "relative",
                 }}>
                   <img
                     src={ind.image}
-                    alt={ind.name}
+                    alt=""
+                    loading="lazy"
                     style={{
+                      position: "absolute",
+                      inset: 0,
                       width: "100%",
                       height: "100%",
-                      minHeight: 260,
                       objectFit: "cover",
-                      display: "block",
-                      transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
-                      transform: isHovered ? "scale(1.06)" : "scale(1)",
+                      transition: "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+                      transform: isHovered ? "scale(1.05)" : "scale(1)",
                     }}
                   />
-                  <div style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: "linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.4) 100%)",
-                  }} />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.45) 100%)" }} />
                   <div style={{
                     position: "absolute",
                     bottom: 16,
-                    right: 16,
+                    left: 16,
                     fontFamily: "'Space Mono', monospace",
                     fontSize: 11,
+                    fontWeight: 700,
                     letterSpacing: 2,
-                    color: "#C12033",
+                    color: "#FFFFFF",
                     textTransform: "uppercase",
-                    background: `${t.bgCard}dd`,
-                    padding: "4px 12px",
-                    borderRadius: 6,
-                    backdropFilter: "blur(8px)",
+                    background: "rgba(193,32,51,0.9)",
+                    padding: "6px 12px",
+                    borderRadius: 8,
                   }}>
                     {ind.stat}
                   </div>
                 </div>
 
                 {/* Content */}
-                <div style={{ flex: "1 1 400px" }}>
+                <div style={{ flex: "1 1 420px", padding: "clamp(8px, 2vw, 24px)" }}>
                   <div style={{
                     fontFamily: "'Space Mono', monospace",
-                    fontSize: 11,
-                    color: "#C12033",
+                    fontSize: 12,
+                    color: t.textTertiary,
                     letterSpacing: 2,
-                    textTransform: "uppercase",
-                    marginBottom: 12,
+                    marginBottom: 10,
                   }}>
-                    {ind.stat}
+                    {String(i + 1).padStart(2, "0")} / {String(industries.length).padStart(2, "0")}
                   </div>
                   <h2 style={{
-                    fontSize: "clamp(26px, 3vw, 40px)",
+                    fontSize: "clamp(28px, 3vw, 40px)",
                     fontWeight: 800,
-                    letterSpacing: -1,
+                    letterSpacing: "-0.03em",
                     marginBottom: 16,
-                    lineHeight: 1.2,
+                    lineHeight: 1.15,
                   }}>
                     {ind.name}
                   </h2>
-                  <p style={{
-                    color: t.textSecondary,
-                    fontSize: 16,
-                    lineHeight: 1.8,
-                    marginBottom: 24,
-                  }}>
+                  <p style={{ color: t.textSecondary, fontSize: 16, lineHeight: 1.8, marginBottom: 24 }}>
                     {ind.description}
                   </p>
 
-                  <ul style={{
-                    listStyle: "none",
-                    padding: 0,
-                    margin: "0 0 28px 0",
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-                    gap: 8,
-                  }}>
+                  <ul className="check-list two-col-grid" style={{ marginBottom: 28, gap: 12 }}>
                     {ind.highlights.map((h) => (
-                      <li key={h} style={{
-                        fontSize: 13,
-                        color: t.textTertiary,
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 8,
-                      }}>
-                        <span style={{ color: "#C12033", fontSize: 8 }}>◆</span>
+                      <li key={h}>
+                        <LuCircleCheck size={18} />
                         {h}
                       </li>
                     ))}
                   </ul>
 
-                  <Link
-                    to="/contact"
-                    className="cta-outline"
-                    style={{ fontSize: 13, padding: "10px 24px" }}
-                  >
-                    Explore Solutions →
+                  <Link to="/contact" className="cta-outline btn-sm">
+                    Explore Solutions <LuArrowRight size={16} />
                   </Link>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
       </section>
 
-      {/* ==================== BOTTOM CTA ==================== */}
-      <section style={{
-        padding: "clamp(80px, 10vw, 120px) clamp(24px, 5vw, 80px)",
-        background: t.ctaGradient,
-      }}>
-        <div style={{
-          maxWidth: 900,
-          margin: "0 auto",
-          textAlign: "center",
-        }}>
-          <div className="section-label">
-            Your Industry, Our Expertise
-          </div>
-          <h2 style={{
-            fontSize: "clamp(30px, 5vw, 52px)",
-            fontWeight: 800,
-            letterSpacing: -1.5,
-            lineHeight: 1.15,
-            marginBottom: 20,
-          }}>
-            Don't see your industry?{" "}
-            <span style={{ color: "#C12033" }}>We can help.</span>
-          </h2>
-          <p style={{
-            fontSize: 18,
-            color: t.textSecondary,
-            lineHeight: 1.7,
-            maxWidth: 580,
-            margin: "0 auto 36px",
-          }}>
-            Our technicians and application engineers work across dozens of sectors. Whatever you're machining, we'll keep your shop running.
-          </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link to="/contact" className="cta-primary">
-              Talk to an Engineer →
-            </Link>
-            <Link to="/services" className="cta-outline">
-              View Services
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTABand
+        eyebrow="Your Industry, Our Expertise"
+        title={<>Don't see your industry? <span style={{ color: "#E8475A" }}>We can help.</span></>}
+        description="Our technicians and application engineers work across dozens of sectors. Whatever you're machining, we'll keep your shop running."
+        primary={{ label: "Talk to an Engineer", to: "/contact" }}
+        secondary={{ label: "View Services", to: "/services" }}
+      />
     </>
   );
 };

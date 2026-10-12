@@ -1,17 +1,16 @@
-import { LuFactory, LuPackageCheck, LuBot, LuWrench, LuCpu, LuBanknote } from "react-icons/lu";
+import { LuWrench, LuCpu, LuShieldCheck, LuPackage, LuHeadset, LuGraduationCap } from "react-icons/lu";
 
 const iconMap = {
-  "machine-sales": LuFactory,
-  "turnkey-solutions": LuPackageCheck,
-  "automation": LuBot,
-  "service-and-parts": LuWrench,
+  "field-service": LuWrench,
+  "preventive-maintenance": LuShieldCheck,
+  "parts": LuPackage,
+  "technical-support": LuHeadset,
   "engineering": LuCpu,
-  "financing": LuBanknote,
+  "training": LuGraduationCap,
 };
 
 const ServiceIcon = ({ slug, size = 20 }) => {
-  const Icon = iconMap[slug];
-  if (!Icon) return null;
+  const Icon = iconMap[slug] || LuWrench;
   return <Icon size={size} />;
 };
 

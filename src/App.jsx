@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import { ThemeProvider } from './contexts/ThemeContext'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
@@ -8,6 +8,7 @@ import ContactPage from './pages/ContactPage'
 import ServiceDetailPage from './pages/ServiceDetailPage'
 import SupportPage from './pages/SupportPage'
 import AboutPage from './pages/AboutPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   return (
@@ -23,7 +24,7 @@ function App() {
             <Route path="/about" element={<AboutPage isVisible={isVisible} />} />
             <Route path="/contact" element={<ContactPage isVisible={isVisible} />} />
             {/* Service-only build: sales pages (machines, automation, line card) are not routed */}
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         )}
       </Layout>

@@ -1,9 +1,15 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { LuArrowRight } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import SectionHeader from "../components/SectionHeader";
+import CTABand from "../components/CTABand";
+import ServiceIcon from "../components/ServiceIcon";
 import serviceData from "../services.json";
 
 const HomePage = ({ isVisible }) => {
+  useDocumentTitle();
   const { t } = useTheme();
   const [hoveredService, setHoveredService] = useState(null);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -33,18 +39,24 @@ const HomePage = ({ isVisible }) => {
     { value: "OEM", label: "Genuine Parts" },
   ];
 
+  const reveal = (id, delay = 0) => ({
+    opacity: isVisible(id) ? 1 : 0,
+    transform: isVisible(id) ? "translateY(0)" : "translateY(32px)",
+    transition: `all 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s`,
+  });
+
   return (
     <>
       {/* ==================== HERO ==================== */}
       <section style={{
         position: "relative",
         zIndex: 0,
-        minHeight: "100vh",
+        minHeight: "100svh",
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
+        alignItems: "flex-end",
         overflow: "hidden",
-        padding: "120px 48px 80px",
+        padding: "140px 0 clamp(28px, 5vw, 56px)",
+        background: "#09090B",
       }}>
         {/* Slideshow background images */}
         {heroImages.map((img, i) => (
@@ -58,188 +70,166 @@ const HomePage = ({ isVisible }) => {
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
               opacity: activeSlide === i ? 1 : 0,
-              transition: "opacity 1.5s ease-in-out",
+              transform: activeSlide === i ? "scale(1.04)" : "scale(1)",
+              transition: "opacity 1.5s ease-in-out, transform 7s ease-out",
             }}
           />
         ))}
 
-        {/* Dark overlay for text readability */}
+        {/* Overlays for text readability */}
         <div style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.8) 100%)",
-        }} />
-
-        <div className="hero-grid" style={{ opacity: 0.4 }} />
-
-        <div style={{
-          position: "absolute",
-          top: "10%",
-          right: "15%",
-          width: 500,
-          height: 500,
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(232,55,42,0.15), transparent 70%)",
-          animation: "heroGlow 6s ease-in-out infinite",
-          pointerEvents: "none",
+          background: "linear-gradient(90deg, rgba(9,9,11,0.92) 0%, rgba(9,9,11,0.72) 45%, rgba(9,9,11,0.35) 100%)",
         }} />
         <div style={{
           position: "absolute",
-          bottom: "20%",
-          left: "10%",
-          width: 400,
-          height: 400,
+          inset: 0,
+          background: "linear-gradient(to bottom, rgba(9,9,11,0.55) 0%, transparent 30%, transparent 60%, rgba(9,9,11,0.85) 100%)",
+        }} />
+        <div className="hero-grid" style={{ opacity: 0.35 }} />
+        <div style={{
+          position: "absolute",
+          top: "5%",
+          left: "-10%",
+          width: 700,
+          height: 700,
           borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(26,108,255,0.1), transparent 70%)",
-          animation: "heroGlow 8s ease-in-out infinite 2s",
+          background: "radial-gradient(circle, rgba(193,32,51,0.22), transparent 65%)",
+          animation: "heroGlow 8s ease-in-out infinite",
           pointerEvents: "none",
         }} />
 
-        <div style={{ textAlign: "center", maxWidth: 1000, position: "relative", zIndex: 1 }}>
-          <div style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 8,
-            animation: "fadeUp 0.8s ease-out 0.2s both",
-            marginBottom: 16,
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ height: 1, width: 32, background: "rgba(255,255,255,0.3)" }} />
-              <img src="/images/CPMTLogoLight.svg" alt="CPMT" style={{ height: 28, width: "auto", opacity: 0.85 }} />
-              <div style={{ height: 1, width: 32, background: "rgba(255,255,255,0.3)" }} />
-            </div>
-            <span style={{
+        <div className="container" style={{ position: "relative", zIndex: 1, width: "100%" }}>
+          <div style={{ maxWidth: 860 }}>
+            <div style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "8px 16px 8px 12px",
+              borderRadius: 100,
+              border: "1px solid rgba(255,255,255,0.16)",
+              background: "rgba(255,255,255,0.06)",
+              backdropFilter: "blur(8px)",
               fontFamily: "'Space Mono', monospace",
-              fontSize: 10,
-              letterSpacing: 3,
+              fontSize: "clamp(10px, 2.6vw, 11px)",
+              letterSpacing: "clamp(1px, 0.4vw, 2px)",
               textTransform: "uppercase",
-              color: "#E8475A",
+              color: "rgba(255,255,255,0.85)",
+              marginBottom: 28,
+              animation: "fadeUp 0.8s ease-out 0.2s both",
             }}>
+              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E8475A", boxShadow: "0 0 0 4px rgba(232,71,90,0.25)" }} />
               Cassavant Precision Machine Tools
-            </span>
-          </div>
+            </div>
 
-          <h1 style={{
-            fontSize: "clamp(44px, 7vw, 92px)",
-            fontWeight: 900,
-            lineHeight: 1.02,
-            letterSpacing: "-3px",
-            marginBottom: 28,
-            animation: "fadeUp 0.8s ease-out 0.4s both",
-            color: "#FAFAFA",
-          }}>
-            Keep Your{" "}
-            <span style={{
-              background: "linear-gradient(135deg, #C12033, #E8475A)",
-              backgroundClip: "text",
-              WebkitBackgroundClip: "text",
-              color: "transparent",
-              WebkitTextFillColor: "transparent",
-            }}>
-              Machines
-            </span>
-            <br />
-            Making Parts
-          </h1>
-
-          <p style={{
-            fontSize: "clamp(17px, 2vw, 21px)",
-            color: "rgba(255,255,255,0.7)",
-            lineHeight: 1.7,
-            maxWidth: 600,
-            margin: "0 auto 44px",
-            animation: "fadeUp 0.8s ease-out 0.6s both",
-          }}>
-            Factory-trained service, genuine parts, and expert support for your <img src="/images/manufacturers/mazak-light.svg" alt="Mazak" style={{ height: "0.80em", verticalAlign: "middle", display: "inline", margin: "0 2px", position: "relative", top: "-2px" }} /> CNC machines.
-          </p>
-
-          <div style={{
-            display: "flex",
-            gap: 16,
-            justifyContent: "center",
-            flexWrap: "wrap",
-            animation: "fadeUp 0.8s ease-out 0.8s both",
-          }}>
-            <Link to="/contact" className="cta-primary">
-              Request Service →
-            </Link>
-            <Link to="/services" className="cta-outline" style={{
-              borderColor: "rgba(255,255,255,0.3)",
+            <h1 style={{
+              fontSize: "clamp(44px, 7.5vw, 100px)",
+              fontWeight: 900,
+              lineHeight: 0.98,
+              letterSpacing: "-0.045em",
+              marginBottom: 28,
+              animation: "fadeUp 0.8s ease-out 0.35s both",
               color: "#FAFAFA",
             }}>
-              Our Services
-            </Link>
-          </div>
-
-          <div style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "clamp(20px, 3vw, 32px)",
-            marginTop: 80,
-            animation: "fadeUp 0.8s ease-out 1s both",
-          }}>
-            {[stats.slice(0, 3), stats.slice(3)].map((row, ri) => (
-              <div key={ri} style={{
-                display: "flex",
-                justifyContent: "center",
-                gap: "clamp(40px, 8vw, 100px)",
-                ...(ri === 0 ? { paddingLeft: "clamp(20px, 4vw, 50px)" } : {}),
+              Keep Your{" "}
+              <span style={{
+                background: "linear-gradient(135deg, #E8475A, #C12033)",
+                backgroundClip: "text",
+                WebkitBackgroundClip: "text",
+                color: "transparent",
+                WebkitTextFillColor: "transparent",
               }}>
-                {row.map((s, i) => (
-                  <div key={i} className="stat-block" style={{ textAlign: "center" }}>
-                    <div style={{
-                      fontFamily: "'Space Mono', monospace",
-                      fontSize: "clamp(30px, 4vw, 44px)",
-                      fontWeight: 700,
-                      color: "#C12033",
-                      marginBottom: 4,
-                    }}>
-                      {s.value}
-                    </div>
-                    <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", letterSpacing: 1, textTransform: "uppercase", fontFamily: "'Space Mono', monospace" }}>
-                      {s.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
+                Machines
+              </span>
+              <br />
+              Making Parts
+            </h1>
+
+            <p style={{
+              fontSize: "clamp(17px, 2vw, 21px)",
+              color: "rgba(255,255,255,0.75)",
+              lineHeight: 1.65,
+              maxWidth: 600,
+              marginBottom: 40,
+              animation: "fadeUp 0.8s ease-out 0.5s both",
+            }}>
+              Factory-trained service, genuine parts, and expert support for your <img src="/images/manufacturers/mazak-light.svg" alt="Mazak" style={{ height: "0.80em", verticalAlign: "middle", display: "inline", margin: "0 2px", position: "relative", top: "-2px" }} /> CNC machines.
+            </p>
+
+            <div style={{
+              display: "flex",
+              gap: 12,
+              flexWrap: "wrap",
+              animation: "fadeUp 0.8s ease-out 0.65s both",
+            }}>
+              <Link to="/contact?interest=service" className="cta-primary">
+                Request Service <LuArrowRight size={18} />
+              </Link>
+              <Link to="/services" className="cta-outline cta-on-dark">
+                Our Services
+              </Link>
+            </div>
           </div>
 
-          {/* Slide indicators */}
           <div style={{
             display: "flex",
-            gap: 10,
-            justifyContent: "center",
-            marginTop: 40,
-            animation: "fadeUp 0.8s ease-out 1.2s both",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 24,
+            marginTop: "clamp(48px, 9vh, 104px)",
+            animation: "fadeUp 0.8s ease-out 0.85s both",
           }}>
-            {heroImages.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveSlide(i)}
-                style={{
-                  width: activeSlide === i ? 28 : 8,
-                  height: 8,
-                  borderRadius: 4,
-                  border: "none",
-                  background: activeSlide === i ? "#C12033" : "rgba(255,255,255,0.35)",
-                  cursor: "pointer",
-                  transition: "all 0.4s ease",
-                  padding: 0,
-                }}
-              />
-            ))}
+            <div className="hero-stats" style={{ flex: "1 1 560px", maxWidth: 900 }}>
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <div style={{
+                    fontFamily: "'Space Mono', monospace",
+                    fontSize: "clamp(24px, 3vw, 34px)",
+                    fontWeight: 700,
+                    color: "#FAFAFA",
+                    lineHeight: 1.1,
+                  }}>
+                    {s.value}
+                  </div>
+                  <div style={{ fontSize: 12, color: "rgba(255,255,255,0.55)", letterSpacing: 1.5, textTransform: "uppercase", fontFamily: "'Space Mono', monospace", marginTop: 6 }}>
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Slide indicators */}
+            <div style={{ display: "flex", gap: 8 }}>
+              {heroImages.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setActiveSlide(i)}
+                  aria-label={`Show background image ${i + 1}`}
+                  aria-current={activeSlide === i}
+                  style={{
+                    width: activeSlide === i ? 32 : 10,
+                    height: 10,
+                    borderRadius: 5,
+                    border: "none",
+                    background: activeSlide === i ? "#C12033" : "rgba(255,255,255,0.35)",
+                    cursor: "pointer",
+                    transition: "all 0.4s ease",
+                    padding: 0,
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ==================== BRAND MARQUEE ==================== */}
-      <section style={{
-        borderTop: `1px solid ${t.borderDivider}`,
+      <section aria-label="What we offer" style={{
         borderBottom: `1px solid ${t.borderDivider}`,
-        padding: "32px 0",
+        padding: "22px 0",
         overflow: "hidden",
         background: t.bgSection,
       }}>
@@ -248,9 +238,9 @@ const HomePage = ({ isVisible }) => {
             {[...brands, ...brands].map((b, i) => (
               <span key={i} style={{
                 fontFamily: "'Space Mono', monospace",
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: 700,
-                color: t.textSubtle,
+                color: t.textTertiary,
                 letterSpacing: 3,
                 textTransform: "uppercase",
                 display: "flex",
@@ -266,31 +256,16 @@ const HomePage = ({ isVisible }) => {
       </section>
 
       {/* ==================== SERVICES ==================== */}
-      <section id="services" data-animate style={{
-        padding: "clamp(80px, 10vw, 140px) clamp(24px, 5vw, 80px)",
-      }}>
-        <div style={{
-          maxWidth: 1600,
-          margin: "0 auto",
-          opacity: isVisible("services") ? 1 : 0,
-          transform: isVisible("services") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <div style={{ textAlign: "center", marginBottom: 64 }}>
-            <div className="section-label">What We Do</div>
-            <h2 style={{ fontSize: "clamp(34px, 5vw, 56px)", fontWeight: 800, letterSpacing: -2 }}>
-              Complete Machine <span style={{ color: "#C12033" }}>Service</span>
-            </h2>
-            <p style={{ color: t.textTertiary, maxWidth: 500, margin: "16px auto 0", fontSize: 15, lineHeight: 1.7 }}>
-              From emergency repairs to preventive maintenance, parts, and training — we keep your machines running so you can keep shipping parts.
-            </p>
-          </div>
+      <section id="services" data-animate style={{ padding: "clamp(72px, 9vw, 128px) 0" }}>
+        <div className="container" style={reveal("services")}>
+          <SectionHeader
+            align="center"
+            eyebrow="What We Do"
+            title={<>Complete Machine <span className="red-accent">Service</span></>}
+            description="From emergency repairs to preventive maintenance, parts, and training — we keep your machines running so you can keep shipping parts."
+          />
 
-          <div className="services-grid" style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 20,
-          }}>
+          <div className="services-grid" style={{ display: "grid", gap: 20 }}>
             {services.map((svc, i) => (
               <Link
                 to={`/services/${svc.slug}`}
@@ -301,60 +276,43 @@ const HomePage = ({ isVisible }) => {
                 style={{
                   textDecoration: "none",
                   color: "inherit",
-                  position: "relative",
-                  overflow: "hidden",
                   padding: 0,
-                  opacity: isVisible("services") ? 1 : 0,
-                  transform: isVisible("services") ? "translateY(0)" : "translateY(30px)",
-                  transition: `all 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${i * 0.08}s`,
+                  display: "flex",
+                  flexDirection: "column",
+                  ...reveal("services", i * 0.06),
                 }}
               >
-                {/* Service image */}
-                <div style={{
-                  height: 200,
-                  overflow: "hidden",
-                  position: "relative",
-                }}>
-                  <img
-                    src={svc.image}
-                    alt={svc.title}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
-                      transform: hoveredService === i ? "scale(1.08)" : "scale(1)",
-                    }}
-                  />
-                  <div style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: "linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.5) 100%)",
-                  }} />
+                <div style={{ height: 190, position: "relative" }}>
+                  <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+                    <img
+                      src={svc.image}
+                      alt=""
+                      loading="lazy"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        transition: "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
+                        transform: hoveredService === i ? "scale(1.06)" : "scale(1)",
+                      }}
+                    />
+                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.45) 100%)" }} />
+                  </div>
+                  <div className="icon-badge icon-badge-solid" style={{ position: "absolute", left: 24, bottom: -24 }}>
+                    <ServiceIcon slug={svc.slug} size={22} />
+                  </div>
                 </div>
 
-                {/* Content */}
-                <div style={{ padding: "20px 24px 24px" }}>
-                  <h3 style={{ fontSize: 20, fontWeight: 700, letterSpacing: -0.3, margin: "0 0 14px" }}>
+                <div style={{ padding: "40px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
+                  <h3 style={{ fontSize: 20, fontWeight: 700, letterSpacing: -0.3, marginBottom: 10 }}>
                     {svc.title}
                   </h3>
-                  <p style={{ color: t.textTertiary, fontSize: 14, lineHeight: 1.7, margin: 0 }}>
+                  <p style={{ color: t.textTertiary, fontSize: 14, lineHeight: 1.7, flex: 1 }}>
                     {svc.desc}
                   </p>
-                  <div style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 6,
-                    marginTop: 16,
-                    fontSize: 13,
-                    color: svc.color,
-                    fontWeight: 600,
-                  }}>
+                  <div className="text-link" style={{ marginTop: 18 }}>
                     Learn More
-                    <span style={{
-                      transition: "transform 0.3s",
-                      transform: hoveredService === i ? "translateX(4px)" : "translateX(0)",
-                    }}>→</span>
+                    <LuArrowRight size={16} style={{ transform: hoveredService === i ? "translateX(4px)" : "none" }} />
                   </div>
                 </div>
               </Link>
@@ -365,25 +323,18 @@ const HomePage = ({ isVisible }) => {
 
       {/* ==================== HOW SERVICE WORKS ==================== */}
       <section id="process" data-animate style={{
-        padding: "clamp(60px, 8vw, 100px) clamp(24px, 5vw, 80px)",
+        padding: "clamp(64px, 8vw, 104px) 0",
         background: t.bgSection,
+        borderTop: `1px solid ${t.borderDivider}`,
+        borderBottom: `1px solid ${t.borderDivider}`,
       }}>
-        <div style={{
-          maxWidth: 1300,
-          margin: "0 auto",
-          opacity: isVisible("process") ? 1 : 0,
-          transform: isVisible("process") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <div className="section-label">How It Works</div>
-            <h2 style={{ fontSize: "clamp(30px, 4vw, 48px)", fontWeight: 800, letterSpacing: -1.5 }}>
-              Back in Production, <span style={{ color: "#C12033" }}>Fast</span>
-            </h2>
-            <p style={{ color: t.textTertiary, maxWidth: 540, margin: "16px auto 0", fontSize: 16, lineHeight: 1.7 }}>
-              When a machine goes down, here's how we get you running again.
-            </p>
-          </div>
+        <div className="container" style={{ maxWidth: 1300, ...reveal("process") }}>
+          <SectionHeader
+            align="center"
+            eyebrow="How It Works"
+            title={<>Back in Production, <span className="red-accent">Fast</span></>}
+            description="When a machine goes down, here's how we get you running again."
+          />
 
           <div
             className="process-timeline"
@@ -396,7 +347,7 @@ const HomePage = ({ isVisible }) => {
               left: "calc(12.5% + 20px)",
               right: "calc(12.5% + 20px)",
               height: 2,
-              background: "linear-gradient(90deg, #C1203340, #C1203320)",
+              background: "linear-gradient(90deg, #C1203366, #C1203322)",
               zIndex: 0,
             }} />
 
@@ -417,24 +368,24 @@ const HomePage = ({ isVisible }) => {
                   width: 56,
                   height: 56,
                   borderRadius: "50%",
-                  background: t.bgCard,
+                  background: i === 0 ? "#C12033" : t.bgCard,
                   border: "2px solid #C12033",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: 20,
+                  fontSize: 18,
                   fontWeight: 700,
-                  color: "#C12033",
+                  color: i === 0 ? "#FFFFFF" : "#C12033",
                   fontFamily: "'Space Mono', monospace",
                   marginBottom: 24,
                   boxShadow: `0 0 0 6px ${t.bgSection}`,
                 }}>
-                  {i + 1}
+                  {String(i + 1).padStart(2, "0")}
                 </div>
-                <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 10, letterSpacing: -0.3 }}>
+                <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 10, letterSpacing: -0.3 }}>
                   {step.step}
                 </h3>
-                <p style={{ fontSize: 13, color: t.textTertiary, lineHeight: 1.7, maxWidth: 220, margin: 0 }}>
+                <p style={{ fontSize: 14, color: t.textTertiary, lineHeight: 1.7, maxWidth: 240, margin: 0 }}>
                   {step.detail}
                 </p>
               </div>
@@ -443,45 +394,20 @@ const HomePage = ({ isVisible }) => {
 
           <div style={{ textAlign: "center", marginTop: 56 }}>
             <Link to="/support" className="cta-outline">
-              Visit Support Center →
+              Visit Support Center <LuArrowRight size={18} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ==================== CTA / ABOUT BAND ==================== */}
-      <section id="about" data-animate style={{
-        padding: "clamp(80px, 10vw, 120px) clamp(24px, 5vw, 80px)",
-        background: t.ctaGradient,
-      }}>
-        <div style={{
-          maxWidth: 1000,
-          margin: "0 auto",
-          textAlign: "center",
-          opacity: isVisible("about") ? 1 : 0,
-          transform: isVisible("about") ? "translateY(0)" : "translateY(40px)",
-          transition: "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}>
-          <div className="section-label">
-            Precision Without Compromise
-          </div>
-          <h2 style={{ fontSize: "clamp(32px, 5vw, 56px)", fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.15, marginBottom: 20 }}>
-            Your uptime is{" "}
-            <span style={{ color: "#C12033" }}>our mission.</span>
-          </h2>
-          <p style={{ fontSize: 18, color: t.textSecondary, lineHeight: 1.7, maxWidth: 640, margin: "0 auto 36px" }}>
-            Partnering with machine shops, job shops, aerospace manufacturers, and production facilities. Factory-trained technicians. Dedicated application engineers. Service you can trust.
-          </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link to="/about" className="cta-primary">
-              Meet Our Team →
-            </Link>
-            <Link to="/contact" className="cta-outline">
-              Get in Touch
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ==================== CTA ==================== */}
+      <CTABand
+        eyebrow="Precision Without Compromise"
+        title={<>Your uptime is <span style={{ color: "#E8475A" }}>our mission.</span></>}
+        description="Partnering with machine shops, job shops, aerospace manufacturers, and production facilities. Factory-trained technicians. Dedicated application engineers. Service you can trust."
+        primary={{ label: "Request Service", to: "/contact?interest=service" }}
+        secondary={{ label: "Meet Our Team", to: "/about" }}
+      />
     </>
   );
 };

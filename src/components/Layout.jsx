@@ -51,8 +51,9 @@ const Layout = ({ children }) => {
       transition: "background 0.3s ease, color 0.3s ease",
     }}>
       <GlobalStyles />
+      <a href="#main" className="skip-link">Skip to content</a>
       <Navigation />
-      <main>
+      <main id="main">
         {typeof children === "function" ? children({ isVisible }) : children}
       </main>
       <Footer />
