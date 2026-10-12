@@ -876,7 +876,7 @@ const CNCDistributionSite = () => {
 
               <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
                 {[
-                  { label: "Call Us", value: "(602) 555-0180", icon: "☎" },
+                  { label: "Call Us", value: "(555) 555-0100", icon: "☎" },
                   { label: "Email", value: "sales@cpmtools.com", icon: "✉" },
                   { label: "Visit", value: "Phoenix, AZ", icon: "◉" },
                 ].map((info) => (
@@ -933,7 +933,7 @@ const CNCDistributionSite = () => {
                 <label style={{ fontSize: 12, color: "#71717A", fontFamily: "'Space Mono', monospace", letterSpacing: 1, display: "block", marginBottom: 6 }}>PHONE</label>
                 <input
                   className="input-field"
-                  placeholder="(602) 555-0000"
+                  placeholder="(555) 555-0000"
                   value={contactForm.phone}
                   onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
                 />

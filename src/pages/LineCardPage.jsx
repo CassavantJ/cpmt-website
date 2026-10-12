@@ -1,4 +1,5 @@
 import { useTheme } from "../contexts/ThemeContext";
+import siteConfig from "../siteConfig";
 
 const LineCardPage = () => {
   const { t } = useTheme();
@@ -117,7 +118,7 @@ const LineCardPage = () => {
               <div style={{ display: "flex", alignItems: "flex-start", gap: 14, textAlign: "right", fontSize: 10, color: "#555", lineHeight: 1.7 }}>
                 <div>
                   <div style={{ fontFamily: "'Space Mono', monospace", fontSize: 11, fontWeight: 700, color: "#C12033", letterSpacing: 0.5 }}>cpmtusa.com</div>
-                  (602) 487-4134<br />
+                  {siteConfig.phone.label}<br />
                   sales@cpmtusa.com<br />
                   Phoenix, AZ
                 </div>
