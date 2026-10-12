@@ -95,30 +95,6 @@
         { "step": "Resolve", "detail": "Many issues are fixed remotely; if not, we schedule a technician with the right parts." },
         { "step": "Prevent", "detail": "We recommend adjustments or maintenance to keep it from happening again." }
       ]
-    },
-    {
-      "slug": "training",
-      "icon": "◆",
-      "image": "/images/services/service-and-parts.jpg",
-      "title": "Training",
-      "desc": "Operator and programmer training at your facility to get more out of the machines you already own.",
-      "color": "#C12033",
-      "tagline": "Get more out of the machines you already own",
-      "description": "A machine is only as productive as the people running it. We train your operators and programmers on your own equipment, at your facility — covering safe operation, setup, CNC programming, and routine machine care so your team works faster and with more confidence.",
-      "features": [
-        "Operator and programmer training at your facility",
-        "Hands-on training on your own machines and parts",
-        "CNC programming and setup best practices",
-        "Daily maintenance and machine care",
-        "Setup sheets and documentation for your team",
-        "Refresher training for new hires"
-      ],
-      "process": [
-        { "step": "Skills Review", "detail": "We assess your team's experience and the machines they run." },
-        { "step": "Custom Plan", "detail": "We build a training plan around your equipment, parts, and goals." },
-        { "step": "Hands-On Training", "detail": "On-site sessions on your machines, using your own parts." },
-        { "step": "Follow-Up", "detail": "Documentation and follow-up support as your team puts it into practice." }
-      ]
     }
   ]
 }

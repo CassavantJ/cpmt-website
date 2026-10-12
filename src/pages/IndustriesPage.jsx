@@ -65,8 +65,8 @@ const IndustriesPage = ({ isVisible }) => {
       icon: "🏭",
       stat: "ISO 9001",
       image: "/images/industries/general.png",
-      description: "Job shops and contract manufacturers need versatility, quick changeovers, and reliable uptime. Our service, parts, and training help general manufacturers get the most from their machining and turning centers and stay competitive.",
-      highlights: ["Field service & repair", "Genuine OEM parts", "Operator & programmer training", "Technical support"],
+      description: "Job shops and contract manufacturers need versatility, quick changeovers, and reliable uptime. Our service, parts, and support help general manufacturers keep their machining and turning centers running and stay competitive.",
+      highlights: ["Field service & repair", "Genuine OEM parts", "Preventive maintenance programs", "Technical support"],
     },
   ];
 

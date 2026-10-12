@@ -21,7 +21,7 @@ const ServicesPage = ({ isVisible }) => {
         breadcrumbs={[{ label: "Services" }]}
         eyebrow="What We Do"
         title={<>Complete Machine <span className="red-accent">Service</span></>}
-        description="From emergency repairs to preventive maintenance, parts, and training — everything you need to keep your machines productive."
+        description="From emergency repairs to preventive maintenance and genuine parts — everything you need to keep your machines productive."
         actions={
           <>
             <Link to="/contact?interest=service" className="cta-primary">Request Service <LuArrowRight size={18} /></Link>
@@ -32,7 +32,7 @@ const ServicesPage = ({ isVisible }) => {
 
       <section id="services" data-animate style={{ padding: "clamp(64px, 8vw, 112px) 0 0" }}>
         <div className="container">
-          <div className="services-grid" style={{ display: "grid", gap: 20 }}>
+          <div className="services-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
             {services.map((svc, i) => (
               <Link
                 to={`/services/${svc.slug}`}

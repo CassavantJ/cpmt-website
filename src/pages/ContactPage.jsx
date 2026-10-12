@@ -12,7 +12,6 @@ const interestOptions = [
   { value: "parts", label: "Parts" },
   { value: "maintenance", label: "Preventive Maintenance" },
   { value: "technical-support", label: "Technical Support" },
-  { value: "training", label: "Training" },
 ];
 
 const emptyForm = { name: "", email: "", phone: "", message: "", interest: "general" };

@@ -47,7 +47,7 @@ const AboutPage = ({ isVisible }) => {
     { label: "24/7 Service Support", desc: "Emergency breakdown response and remote diagnostics to minimize your downtime." },
     { label: "Genuine OEM Parts", desc: "Genuine Mazak replacement parts in stock, with same-day shipping on critical orders placed before noon." },
     { label: "Preventive Maintenance Programs", desc: "Custom PM schedules and service contracts that prevent breakdowns and extend machine life." },
-    { label: "Operator Training", desc: "On-site operator and programmer training on your own machines and parts." },
+    { label: "Spindle Repair & Rebuild", desc: "Spindle diagnostics, repair, and rebuild services to restore performance and accuracy." },
     { label: "GSA Contract Holder", desc: "Approved GSA contractor, making it easy for federal and government agencies to purchase CNC machine service and parts." },
   ];
 

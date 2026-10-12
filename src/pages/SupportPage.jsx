@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   LuArrowRight, LuPhone, LuMail, LuPackage, LuWrench, LuShieldCheck,
-  LuHeadset, LuGraduationCap, LuSend,
+  LuHeadset, LuSend,
 } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
 import useDocumentTitle from "../hooks/useDocumentTitle";
@@ -84,7 +84,7 @@ const SupportPage = ({ isVisible }) => {
   const quickLinks = [
     { icon: LuSend, label: "Submit Service Request", desc: "Need a repair? Get a technician scheduled.", to: "/contact?interest=service" },
     { icon: LuHeadset, label: "Technical Support", desc: "Troubleshooting help from our service team.", to: "/contact?interest=technical-support" },
-    { icon: LuGraduationCap, label: "Training Programs", desc: "Operator and programmer training for your team.", to: "/services/training" },
+    { icon: LuPackage, label: "Order Parts", desc: "Genuine OEM parts with same-day shipping on critical orders.", to: "/contact?interest=parts" },
     { icon: LuShieldCheck, label: "Preventive Maintenance Plans", desc: "Custom PM programs to prevent unplanned downtime.", to: "/services/preventive-maintenance" },
   ];
 

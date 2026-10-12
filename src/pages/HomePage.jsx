@@ -30,7 +30,7 @@ const HomePage = ({ isVisible }) => {
   const services = serviceData.services;
   const serviceProcess = services.find((s) => s.slug === "field-service").process;
 
-  const brands = ["Mazak CNC Service", "Field Service", "Emergency Repair", "Preventive Maintenance", "Genuine OEM Parts", "Spindle Repair & Rebuild", "Remote Diagnostics", "Technical Support", "Training", "Woman-Owned", "GSA Contract Holder"];
+  const brands = ["Mazak CNC Service", "Field Service", "Emergency Repair", "Preventive Maintenance", "Genuine OEM Parts", "Spindle Repair & Rebuild", "Remote Diagnostics", "Technical Support", "Woman-Owned", "GSA Contract Holder"];
 
   const stats = [
     { value: "24/7", label: "Service Support" },
@@ -258,10 +258,10 @@ const HomePage = ({ isVisible }) => {
             align="center"
             eyebrow="What We Do"
             title={<>Complete Machine <span className="red-accent">Service</span></>}
-            description="From emergency repairs to preventive maintenance, parts, and training — we keep your machines running so you can keep shipping parts."
+            description="From emergency repairs to preventive maintenance and genuine parts — we keep your machines running so you can keep shipping parts."
           />
 
-          <div className="services-grid" style={{ display: "grid", gap: 20 }}>
+          <div className="services-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
             {services.map((svc, i) => (
               <Link
                 to={`/services/${svc.slug}`}
