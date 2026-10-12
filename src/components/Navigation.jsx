@@ -42,7 +42,6 @@ const Navigation = () => {
 
   const navItems = [
     { label: "Services", to: "/services" },
-    { label: "Industries", to: "/industries" },
     { label: "Support", to: "/support" },
     { label: "About Us", to: "/about" },
   ];
