@@ -4,3 +4,5 @@ nul
 .env
 .env.local
 *.log
+
+.vercel
