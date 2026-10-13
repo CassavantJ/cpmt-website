@@ -1,11 +1,15 @@
 import nodemailer from "nodemailer";
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const oneLine = (value) => String(value).replace(/[\r\n]+/g, " ").trim();
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { name, email, phone, interest, message } = req.body;
+  const { name, email, phone, interest, message } = req.body || {};
 
   if (!name || !email || !message) {
     return res.status(400).json({ error: "Name, email, and message are required" });
@@ -30,30 +34,35 @@ export default async function handler(req, res) {
     },
   });
 
+  const senderName = oneLine(name);
+  const senderEmail = oneLine(email);
+  const senderPhone = phone ? oneLine(phone) : "Not provided";
+  const interestLabel = oneLine(interestLabels[interest] || interest || "General Inquiry");
+
   const mailOptions = {
-    from: process.env.SMTP_USER,
+    from: `"CPMT Website Form" <${process.env.SMTP_USER}>`,
     to: process.env.CONTACT_TO_EMAIL,
-    replyTo: email,
-    subject: `Website Inquiry: ${interestLabels[interest] || interest} - ${name}`,
+    replyTo: { name: senderName, address: senderEmail },
+    subject: `Website Inquiry: ${interestLabel} - ${senderName}`,
     text: [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone || "Not provided"}`,
-      `Interest: ${interestLabels[interest] || interest}`,
+      `Name: ${senderName}`,
+      `Email: ${senderEmail}`,
+      `Phone: ${senderPhone}`,
+      `Interest: ${interestLabel}`,
       ``,
       `Message:`,
-      message,
+      String(message),
     ].join("\n"),
     html: `
       <h2>New Website Inquiry</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
-        <tr><td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">Name</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${name}</td></tr>
-        <tr><td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">Email</td><td style="padding: 8px; border-bottom: 1px solid #eee;"><a href="mailto:${email}">${email}</a></td></tr>
-        <tr><td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">Phone</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${phone || "Not provided"}</td></tr>
-        <tr><td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">Interest</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${interestLabels[interest] || interest}</td></tr>
+        <tr><td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">Name</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(senderName)}</td></tr>
+        <tr><td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">Email</td><td style="padding: 8px; border-bottom: 1px solid #eee;"><a href="mailto:${escapeHtml(senderEmail)}">${escapeHtml(senderEmail)}</a></td></tr>
+        <tr><td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">Phone</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(senderPhone)}</td></tr>
+        <tr><td style="padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;">Interest</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${escapeHtml(interestLabel)}</td></tr>
       </table>
       <h3 style="margin-top: 20px;">Message</h3>
-      <p style="white-space: pre-wrap; background: #f9f9f9; padding: 16px; border-radius: 8px;">${message}</p>
+      <p style="white-space: pre-wrap; background: #f9f9f9; padding: 16px; border-radius: 8px;">${escapeHtml(message)}</p>
     `,
   };
 
