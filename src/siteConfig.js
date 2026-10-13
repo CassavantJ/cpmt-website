@@ -7,7 +7,7 @@ const siteConfig = {
   serviceHotline: { label: "1-800-555-1234", href: "tel:+18005551234" },
   partsPhone: { label: "1-800-555-5678", href: "tel:+18005555678" },
   email: "sales@cpmtusa.com",
-  serviceEmail: "service@cpmt.com",
+  serviceEmail: "service@cpmtusa.com",
   location: "Phoenix, AZ",
 };
 
