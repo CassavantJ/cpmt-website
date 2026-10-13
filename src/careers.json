@@ -1,0 +1,42 @@
+{
+  "positions": [
+    {
+      "slug": "field-service-technician",
+      "title": "Field Service Technician",
+      "type": "Full-time",
+      "location": "Phoenix, AZ — travel across our service territory",
+      "summary": "Diagnose and repair CNC machine tools at customer sites and help get their production back up and running.",
+      "responsibilities": [
+        "Diagnose mechanical, electrical, and CNC control issues on-site and remotely",
+        "Perform repairs, spindle work, and preventive maintenance",
+        "Respond to emergency breakdown calls",
+        "Document each service visit and walk customers through the findings"
+      ],
+      "qualifications": [
+        "Hands-on experience servicing CNC machine tools (Mazak experience a plus)",
+        "Ability to read electrical schematics and use diagnostic tools",
+        "Valid driver's license and willingness to travel",
+        "Clear, professional communication with customers"
+      ]
+    },
+    {
+      "slug": "parts-service-coordinator",
+      "title": "Parts & Service Coordinator",
+      "type": "Full-time",
+      "location": "Phoenix, AZ",
+      "summary": "Keep parts orders and service calls moving so our technicians and customers have what they need, when they need it.",
+      "responsibilities": [
+        "Process parts orders, quotes, and shipments",
+        "Schedule technician visits and coordinate service calls",
+        "Answer customer questions by phone and email",
+        "Track open orders and follow up on delivery status"
+      ],
+      "qualifications": [
+        "Experience in customer service, dispatch, or parts (manufacturing a plus)",
+        "Highly organized with strong attention to detail",
+        "Comfortable working with order and scheduling software",
+        "Friendly, professional phone and email manner"
+      ]
+    }
+  ]
+}

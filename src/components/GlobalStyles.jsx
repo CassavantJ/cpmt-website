@@ -429,6 +429,31 @@ const GlobalStyles = () => {
       .input-field::placeholder { color: ${t.textMuted}; }
       .input-field[aria-invalid="true"] { border-color: #C12033; }
       .field-error { color: #C12033; font-size: 13px; margin-top: 6px; }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .file-drop {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        border: 1px dashed ${t.borderSecondary};
+        border-radius: 10px;
+        background: ${t.bgMain};
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .file-drop:hover { border-color: #C12033; background: ${t.accentSoft}; }
+      .file-drop:focus-within { outline: 2px solid #C12033; outline-offset: 3px; }
+      .file-drop[data-invalid="true"] { border-color: #C12033; }
       select.input-field {
         appearance: none;
         -webkit-appearance: none;

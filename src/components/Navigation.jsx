@@ -44,6 +44,7 @@ const Navigation = () => {
     { label: "Services", to: "/services" },
     { label: "Support", to: "/support" },
     { label: "About Us", to: "/about" },
+    { label: "Careers", to: "/careers" },
   ];
 
   const scrolled = scrollY > 40;

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LuArrowRight, LuTarget, LuUsers, LuAward, LuLightbulb, LuCircleCheck, LuMapPin } from "react-icons/lu";
+import { LuArrowRight, LuTarget, LuUsers, LuAward, LuLightbulb, LuCircleCheck, LuMapPin, LuBriefcase } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import PageHero from "../components/PageHero";
@@ -320,6 +320,35 @@ const AboutPage = ({ isVisible }) => {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== CAREERS ==================== */}
+      <section style={{ padding: "clamp(64px, 8vw, 104px) 0 0" }}>
+        <div className="container">
+          <div className="service-card" style={{
+            cursor: "default",
+            padding: "clamp(28px, 4vw, 44px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 24,
+            flexWrap: "wrap",
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 20, flex: "1 1 420px", minWidth: 0 }}>
+              <div className="icon-badge icon-badge-solid"><LuBriefcase size={22} /></div>
+              <div>
+                <div className="section-label" style={{ marginBottom: 6 }}>Careers</div>
+                <h2 style={{ fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 800, letterSpacing: "-0.03em" }}>
+                  Want to join our team?
+                </h2>
+                <p style={{ color: t.textSecondary, fontSize: 15, lineHeight: 1.6, marginTop: 6 }}>
+                  We're looking for skilled people who take pride in keeping manufacturers running.
+                </p>
+              </div>
+            </div>
+            <Link to="/careers" className="cta-primary">View Careers <LuArrowRight size={18} /></Link>
           </div>
         </div>
       </section>

@@ -20,6 +20,7 @@ const Footer = () => {
       title: "Company",
       links: [
         { label: "About Us", to: "/about" },
+        { label: "Careers", to: "/careers" },
         { label: "Support", to: "/support" },
         { label: "Contact", to: "/contact" },
         { label: "Request Service", to: "/contact?interest=service" },
