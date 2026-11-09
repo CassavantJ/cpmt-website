@@ -18,25 +18,6 @@
         "Valid driver's license and willingness to travel",
         "Clear, professional communication with customers"
       ]
-    },
-    {
-      "slug": "parts-service-coordinator",
-      "title": "Parts & Service Coordinator",
-      "type": "Full-time",
-      "location": "Phoenix, AZ",
-      "summary": "Keep parts orders and service calls moving so our technicians and customers have what they need, when they need it.",
-      "responsibilities": [
-        "Process parts orders, quotes, and shipments",
-        "Schedule technician visits and coordinate service calls",
-        "Answer customer questions by phone and email",
-        "Track open orders and follow up on delivery status"
-      ],
-      "qualifications": [
-        "Experience in customer service, dispatch, or parts (manufacturing a plus)",
-        "Highly organized with strong attention to detail",
-        "Comfortable working with order and scheduling software",
-        "Friendly, professional phone and email manner"
-      ]
     }
   ]
 }
