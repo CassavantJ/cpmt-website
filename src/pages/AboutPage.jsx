@@ -37,7 +37,7 @@ const AboutPage = ({ isVisible }) => {
     { year: "Founded", detail: "Cassavant Precision Machine Tools established, committed to delivering world-class CNC machine service and support." },
     { year: "Growth", detail: "Expanded our service capabilities with factory-trained technicians and a dedicated parts department for rapid response." },
     { year: "Innovation", detail: "Added remote diagnostics and preventive maintenance programs to catch problems early and get machines back up faster." },
-    { year: "Today", detail: "A dedicated partner for CNC machine repair, parts, and support — serving manufacturers across the region." },
+    { year: "Today", detail: "A dedicated partner for CNC machine repair, parts, and support — serving manufacturers across Arizona and Southern California." },
   ];
 
   const strengths = [

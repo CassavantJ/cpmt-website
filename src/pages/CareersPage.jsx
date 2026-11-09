@@ -29,7 +29,7 @@ const perks = [
   { icon: LuWrench, title: "Hands-On Work", desc: "Work on industry-leading Mazak CNC machines in shops across a wide range of industries." },
   { icon: LuUsers, title: "People-First Culture", desc: "We're a woman-owned business built on partnership — with our customers and with each other." },
   { icon: LuAward, title: "Grow Your Skills", desc: "Build deep expertise working alongside experienced, factory-trained technicians." },
-  { icon: LuMapPin, title: "Serve the Southwest", desc: "Support manufacturers across Arizona, New Mexico, Southern California, Nevada, and West Texas." },
+  { icon: LuMapPin, title: "Arizona & Southern California", desc: "Support manufacturers throughout Arizona and Southern California." },
 ];
 
 const steps = [
