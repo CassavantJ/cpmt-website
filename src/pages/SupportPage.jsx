@@ -17,7 +17,7 @@ const SupportPage = ({ isVisible }) => {
   const [hoveredCard, setHoveredCard] = useState(null);
 
   const contactChannels = [
-    { icon: LuPhone, label: "24/7 Service Hotline", value: siteConfig.serviceHotline.label, href: siteConfig.serviceHotline.href, sub: "Emergency & after-hours support" },
+    { icon: LuPhone, label: "Service Line", value: siteConfig.serviceLine.label, href: siteConfig.serviceLine.href, sub: "Service requests & emergency repairs" },
     { icon: LuMail, label: "Service Email", value: siteConfig.serviceEmail, href: `mailto:${siteConfig.serviceEmail}`, sub: "Submit requests & documentation" },
     { icon: LuPackage, label: "Parts Department", value: siteConfig.partsPhone.label, href: siteConfig.partsPhone.href, sub: "Orders, quotes & availability" },
   ];
@@ -100,8 +100,8 @@ const SupportPage = ({ isVisible }) => {
             <Link to="/contact?interest=service" className="cta-primary">
               Submit Service Request <LuArrowRight size={18} />
             </Link>
-            <a href={siteConfig.serviceHotline.href} className="cta-outline">
-              <LuPhone size={18} /> Call 24/7 Hotline
+            <a href={siteConfig.serviceLine.href} className="cta-outline">
+              <LuPhone size={18} /> Call Service Line
             </a>
           </>
         }

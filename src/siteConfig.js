@@ -5,7 +5,7 @@ const siteConfig = {
   companyName: "Cassavant Precision Machine Tools",
   shortName: "CPMT",
   phone: { label: "(602) 882-1509", href: "tel:+16028821509" },
-  serviceHotline: { label: "(602) 882-1509", href: "tel:+16028821509" },
+  serviceLine: { label: "(602) 882-1509", href: "tel:+16028821509" },
   partsPhone: { label: "(602) 882-1509", href: "tel:+16028821509" },
   email: "sales@cpmtusa.com",
   serviceEmail: "service@cpmtusa.com",

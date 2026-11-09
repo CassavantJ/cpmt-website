@@ -11,14 +11,14 @@
       "description": "Downtime costs money. When a machine goes down, our factory-trained service technicians respond fast — on-site or remotely — to diagnose the problem and get you back in production. We handle mechanical, electrical, and CNC control repairs using genuine OEM parts.",
       "features": [
         "Factory-trained and Mazak-certified service technicians",
-        "24/7 emergency service hotline",
+        "Emergency service line",
         "On-site and remote diagnostics",
         "Mechanical, electrical, and CNC control repairs",
         "Spindle repair and rebuild services",
         "Genuine Mazak OEM replacement parts"
       ],
       "process": [
-        { "step": "Contact Us", "detail": "Call our service hotline or submit a request online — 24/7 availability." },
+        { "step": "Contact Us", "detail": "Call our service line or submit a request online — 24/7 availability." },
         { "step": "Diagnosis", "detail": "Remote troubleshooting or on-site visit to identify the issue quickly." },
         { "step": "Repair", "detail": "Our technicians perform the repair using genuine OEM parts." },
         { "step": "Follow-Up", "detail": "We verify machine performance and recommend preventive measures." }
@@ -87,7 +87,7 @@
         "CNC control and parameter support",
         "Program and setup troubleshooting",
         "Right parts on the first visit when on-site repair is needed",
-        "24/7 emergency service hotline"
+        "Emergency service line"
       ],
       "process": [
         { "step": "Call In", "detail": "Contact us with your machine model and a description of the issue." },

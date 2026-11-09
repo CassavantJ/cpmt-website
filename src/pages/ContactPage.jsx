@@ -127,10 +127,10 @@ const ContactPage = ({ isVisible }) => {
                 <div style={{ fontWeight: 700, fontSize: 16 }}>Machine down?</div>
               </div>
               <p style={{ fontSize: 14, color: "rgba(250,250,250,0.7)", lineHeight: 1.6, marginBottom: 16 }}>
-                Skip the form — call our 24/7 service hotline for emergency support.
+                Skip the form — call our service line for emergency support.
               </p>
-              <a href={siteConfig.serviceHotline.href} className="cta-primary btn-sm">
-                <LuPhone size={16} /> {siteConfig.serviceHotline.label}
+              <a href={siteConfig.serviceLine.href} className="cta-primary btn-sm">
+                <LuPhone size={16} /> {siteConfig.serviceLine.label}
               </a>
             </div>
           </div>
