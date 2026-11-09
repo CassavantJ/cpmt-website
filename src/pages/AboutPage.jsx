@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LuArrowRight, LuTarget, LuUsers, LuAward, LuLightbulb, LuCircleCheck, LuMapPin, LuBriefcase } from "react-icons/lu";
+import { LuArrowRight, LuTarget, LuUsers, LuAward, LuLightbulb, LuCircleCheck, LuBriefcase } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import PageHero from "../components/PageHero";
@@ -56,14 +56,6 @@ const AboutPage = ({ isVisible }) => {
     { value: "WBE", label: "Woman-Owned Business" },
     { value: "24/7", label: "Service Support" },
     { value: "OEM", label: "Genuine Parts" },
-  ];
-
-  const territories = [
-    { region: "Arizona", detail: "Statewide" },
-    { region: "New Mexico", detail: "Statewide" },
-    { region: "Southern California", detail: "Regional" },
-    { region: "Clark County, NV", detail: "Las Vegas metro area" },
-    { region: "El Paso, TX", detail: "El Paso County" },
   ];
 
   const reveal = (id, delay = 0) => ({
@@ -276,47 +268,6 @@ const AboutPage = ({ isVisible }) => {
                 <div>
                   <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>{item.label}</div>
                   <div style={{ fontSize: 14, color: t.textTertiary, lineHeight: 1.6 }}>{item.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== TERRITORY ==================== */}
-      <section id="territory" data-animate style={{ padding: "clamp(64px, 8vw, 112px) 0 0" }}>
-        <div className="container" style={reveal("territory")}>
-          <SectionHeader
-            align="center"
-            eyebrow="Our Territory"
-            title={<>Where We <span className="red-accent">Serve</span></>}
-            description="We provide CNC machine service, parts, and support across the following territories."
-          />
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
-            gap: 16,
-            maxWidth: 1200,
-            margin: "0 auto",
-          }}>
-            {territories.map((territory, i) => (
-              <div
-                key={territory.region}
-                className="service-card"
-                style={{ padding: "26px 22px", textAlign: "center", cursor: "default", ...reveal("territory", i * 0.08) }}
-              >
-                <LuMapPin size={22} style={{ color: "#C12033", marginBottom: 12 }} />
-                <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: -0.3, marginBottom: 6 }}>
-                  {territory.region}
-                </div>
-                <div style={{
-                  fontSize: 12,
-                  color: t.textTertiary,
-                  fontFamily: "'Space Mono', monospace",
-                  letterSpacing: 1,
-                  textTransform: "uppercase",
-                }}>
-                  {territory.detail}
                 </div>
               </div>
             ))}
