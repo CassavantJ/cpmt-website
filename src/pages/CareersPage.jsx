@@ -322,6 +322,10 @@ const CareersPage = ({ isVisible }) => {
                 </div>
               ))}
             </div>
+            <p style={{ color: t.textTertiary, fontSize: 14, lineHeight: 1.6, marginTop: 32 }}>
+              Prefer email? Send your resume to{" "}
+              <a href={`mailto:${siteConfig.careersEmail}`} style={{ color: "#C12033", fontWeight: 600 }}>{siteConfig.careersEmail}</a>.
+            </p>
           </div>
 
           <div style={{
@@ -435,7 +439,7 @@ const CareersPage = ({ isVisible }) => {
                 {submitState === "error" && (
                   <p role="alert" style={{ color: "#C12033", fontSize: 14, marginTop: 14, textAlign: "center", lineHeight: 1.6 }}>
                     Something went wrong sending your application. Please try again or email us at{" "}
-                    <a href={`mailto:${siteConfig.email}`} style={{ color: "#C12033", fontWeight: 600 }}>{siteConfig.email}</a>.
+                    <a href={`mailto:${siteConfig.careersEmail}`} style={{ color: "#C12033", fontWeight: 600 }}>{siteConfig.careersEmail}</a>.
                   </p>
                 )}
               </form>

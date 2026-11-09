@@ -20,6 +20,9 @@ export default async function handler(req, res) {
     "new-machine": "New Machine Quote",
     "used-machine": "Pre-Owned Machine",
     service: "Service & Repair",
+    parts: "Parts",
+    maintenance: "Preventive Maintenance",
+    "technical-support": "Technical Support",
     automation: "Automation Solutions",
     financing: "Financing",
   };
