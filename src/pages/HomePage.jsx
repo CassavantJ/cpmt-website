@@ -33,7 +33,7 @@ const HomePage = ({ isVisible }) => {
   const brands = ["Mazak CNC Service", "Field Service", "Emergency Repair", "Preventive Maintenance", "Genuine OEM Parts", "Spindle Repair & Rebuild", "Remote Diagnostics", "Technical Support", "Woman-Owned", "GSA Contract Holder"];
 
   const stats = [
-    { value: "24/7", label: "Service Support" },
+    { value: "On-Site", label: "Field Service" },
     { value: "100%", label: "Dedicated Service" },
     { value: "Same-Day", label: "Parts Shipping" },
     { value: "OEM", label: "Genuine Parts" },
@@ -400,7 +400,7 @@ const HomePage = ({ isVisible }) => {
       <CTABand
         eyebrow="Precision Without Compromise"
         title={<>Your uptime is <span style={{ color: "#E8475A" }}>our mission.</span></>}
-        description="Partnering with machine shops, job shops, aerospace manufacturers, and production facilities. Factory-trained technicians. 24/7 emergency response. Service you can trust."
+        description="Partnering with machine shops, job shops, aerospace manufacturers, and production facilities. Factory-trained technicians. Fast emergency response. Service you can trust."
         primary={{ label: "Request Service", to: "/contact?interest=service" }}
         secondary={{ label: "Meet Our Team", to: "/about" }}
       />

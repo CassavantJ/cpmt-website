@@ -44,7 +44,7 @@ const AboutPage = ({ isVisible }) => {
     { label: "Woman-Owned Business", desc: "Proudly woman-owned and operated, bringing diverse leadership and a partnership-first approach to the CNC industry." },
     { label: "Factory-Trained Technicians", desc: "Our service team is certified by Mazak to handle everything from routine PM to complex repairs." },
     { label: "Remote Diagnostics", desc: "Remote troubleshooting to pinpoint problems fast and get you back in production sooner." },
-    { label: "24/7 Service Support", desc: "Emergency breakdown response and remote diagnostics to minimize your downtime." },
+    { label: "Emergency Service", desc: "Fast breakdown response, on-site or remote, to minimize your downtime." },
     { label: "Genuine OEM Parts", desc: "Genuine Mazak replacement parts in stock, with same-day shipping on critical orders placed before noon." },
     { label: "Preventive Maintenance Programs", desc: "Custom PM schedules and service contracts that prevent breakdowns and extend machine life." },
     { label: "Spindle Repair & Rebuild", desc: "Spindle diagnostics, repair, and rebuild services to restore performance and accuracy." },
@@ -54,7 +54,7 @@ const AboutPage = ({ isVisible }) => {
   const missionStats = [
     { value: "100%", label: "Dedicated Service" },
     { value: "WBE", label: "Woman-Owned Business" },
-    { value: "24/7", label: "Service Support" },
+    { value: "On-Site", label: "Field Service" },
     { value: "OEM", label: "Genuine Parts" },
   ];
 

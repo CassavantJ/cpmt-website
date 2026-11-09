@@ -5,7 +5,7 @@
       "icon": "□",
       "image": "/images/support/machine-servicing.jpeg",
       "title": "Field Service & Repair",
-      "desc": "Factory-trained technicians for on-site diagnostics and repair. 24/7 emergency breakdown response.",
+      "desc": "Factory-trained technicians for on-site diagnostics and repair. Fast emergency breakdown response.",
       "color": "#C12033",
       "tagline": "Keep your machines running at peak performance",
       "description": "Downtime costs money. When a machine goes down, our factory-trained service technicians respond fast — on-site or remotely — to diagnose the problem and get you back in production. We handle mechanical, electrical, and CNC control repairs using genuine OEM parts.",
@@ -18,7 +18,7 @@
         "Genuine Mazak OEM replacement parts"
       ],
       "process": [
-        { "step": "Contact Us", "detail": "Call our service line or submit a request online — 24/7 availability." },
+        { "step": "Contact Us", "detail": "Call our service line or submit a service request online." },
         { "step": "Diagnosis", "detail": "Remote troubleshooting or on-site visit to identify the issue quickly." },
         { "step": "Repair", "detail": "Our technicians perform the repair using genuine OEM parts." },
         { "step": "Follow-Up", "detail": "We verify machine performance and recommend preventive measures." }
