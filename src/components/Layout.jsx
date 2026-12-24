@@ -42,12 +42,11 @@ const Layout = ({ children }) => {
   const isVisible = (id) => visibleSections.has(id);
 
   return (
-    <div style={{
+    <div className="site-root" style={{
       fontFamily: "'Outfit', sans-serif",
       background: t.bgMain,
       color: t.textPrimary,
       minHeight: "100vh",
-      overflowX: "hidden",
       transition: "background 0.3s ease, color 0.3s ease",
     }}>
       <GlobalStyles />

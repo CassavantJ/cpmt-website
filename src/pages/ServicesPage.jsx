@@ -18,6 +18,7 @@ const ServicesPage = ({ isVisible }) => {
   return (
     <>
       <PageHero
+        video="cut"
         breadcrumbs={[{ label: "Services" }]}
         eyebrow="What We Do"
         title={<>Complete Machine <span className="red-accent">Service</span></>}
@@ -25,7 +26,7 @@ const ServicesPage = ({ isVisible }) => {
         actions={
           <>
             <Link to="/contact?interest=service" className="cta-primary">Request Service <LuArrowRight size={18} /></Link>
-            <Link to="/support" className="cta-outline">Customer Support</Link>
+            <Link to="/support" className="cta-outline cta-on-dark">Customer Support</Link>
           </>
         }
       />

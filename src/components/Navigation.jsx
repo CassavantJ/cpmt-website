@@ -12,7 +12,8 @@ const Navigation = () => {
   const [hoveredDropdownItem, setHoveredDropdownItem] = useState(null);
   const dropdownTimeout = useRef(null);
   const location = useLocation();
-  const isHome = location.pathname === "/";
+  // Pages whose header is a dark machine animation
+  const hasDarkHero = ["/", "/services"].includes(location.pathname);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -49,7 +50,7 @@ const Navigation = () => {
 
   const scrolled = scrollY > 40;
   // Over the home page hero photo, use light text and the light logo
-  const onDark = isHome && !scrolled && !menuOpen;
+  const onDark = hasDarkHero && !scrolled && !menuOpen;
 
   const openMenu = (label) => {
     clearTimeout(dropdownTimeout.current);

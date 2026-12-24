@@ -1,10 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LuArrowRight } from "react-icons/lu";
 import { useTheme } from "../contexts/ThemeContext";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import SectionHeader from "../components/SectionHeader";
 import CTABand from "../components/CTABand";
+import ExplodedMachine from "../components/ExplodedMachine";
+import MachineVideo from "../components/MachineVideo";
 import ServiceIcon from "../components/ServiceIcon";
 import serviceData from "../services.json";
 
@@ -12,20 +14,6 @@ const HomePage = ({ isVisible }) => {
   useDocumentTitle();
   const { t } = useTheme();
   const [hoveredService, setHoveredService] = useState(null);
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  const heroImages = [
-    "/images/hero-bg-1.png",
-    "/images/hero-bg-2.png",
-    "/images/hero-bg-3.png",
-  ];
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % heroImages.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
 
   const services = serviceData.services;
   const serviceProcess = services.find((s) => s.slug === "field-service").process;
@@ -48,45 +36,11 @@ const HomePage = ({ isVisible }) => {
   return (
     <>
       {/* ==================== HERO ==================== */}
-      <section style={{
-        position: "relative",
-        zIndex: 0,
-        minHeight: "100svh",
-        display: "flex",
-        alignItems: "flex-end",
-        overflow: "hidden",
-        padding: "140px 0 clamp(28px, 5vw, 56px)",
-        background: "#09090B",
-      }}>
-        {/* Slideshow background images */}
-        {heroImages.map((img, i) => (
-          <div
-            key={img}
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage: `url('${img}')`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-              opacity: activeSlide === i ? 1 : 0,
-              transform: activeSlide === i ? "scale(1.04)" : "scale(1)",
-              transition: "opacity 1.5s ease-in-out, transform 7s ease-out",
-            }}
-          />
-        ))}
+      <section className="home-hero">
+        <MachineVideo name="power" className="hero-machine" />
 
         {/* Overlays for text readability */}
-        <div style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(90deg, rgba(9,9,11,0.92) 0%, rgba(9,9,11,0.72) 45%, rgba(9,9,11,0.35) 100%)",
-        }} />
-        <div style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(to bottom, rgba(9,9,11,0.55) 0%, transparent 30%, transparent 60%, rgba(9,9,11,0.85) 100%)",
-        }} />
+        <div className="hero-shade" />
         <div className="hero-grid" style={{ opacity: 0.35 }} />
         <div style={{
           position: "absolute",
@@ -101,7 +55,7 @@ const HomePage = ({ isVisible }) => {
         }} />
 
         <div className="container" style={{ position: "relative", zIndex: 1, width: "100%" }}>
-          <div style={{ maxWidth: 860 }}>
+          <div className="home-hero-text">
             <div style={{
               display: "flex",
               alignItems: "center",
@@ -120,7 +74,7 @@ const HomePage = ({ isVisible }) => {
             </div>
 
             <h1 style={{
-              fontSize: "clamp(44px, 7.5vw, 100px)",
+              fontSize: "clamp(44px, 6vw, 92px)",
               fontWeight: 900,
               lineHeight: 0.98,
               letterSpacing: "-0.045em",
@@ -137,17 +91,15 @@ const HomePage = ({ isVisible }) => {
                 WebkitTextFillColor: "transparent",
               }}>
                 Machines
-              </span>
-              <br />
-              Making Parts
+              </span>{" "}
+              <span style={{ whiteSpace: "nowrap" }}>Making Parts</span>
             </h1>
 
             <p style={{
               fontSize: "clamp(17px, 2vw, 21px)",
               color: "rgba(255,255,255,0.75)",
               lineHeight: 1.65,
-              maxWidth: 600,
-              marginBottom: 40,
+              marginBottom: 36,
               animation: "fadeUp 0.8s ease-out 0.5s both",
             }}>
               Factory-trained service, genuine parts, and expert support for your <img src="/images/manufacturers/mazak-light.svg" alt="Mazak" style={{ height: "0.80em", verticalAlign: "middle", display: "inline", margin: "0 2px", position: "relative", top: "-2px" }} /> CNC machines.
@@ -174,7 +126,7 @@ const HomePage = ({ isVisible }) => {
             justifyContent: "space-between",
             flexWrap: "wrap",
             gap: 24,
-            marginTop: "clamp(48px, 9vh, 104px)",
+            marginTop: "clamp(36px, 6vh, 80px)",
             animation: "fadeUp 0.8s ease-out 0.85s both",
           }}>
             <div className="hero-stats" style={{ flex: "1 1 560px", maxWidth: 900 }}>
@@ -193,29 +145,6 @@ const HomePage = ({ isVisible }) => {
                     {s.label}
                   </div>
                 </div>
-              ))}
-            </div>
-
-            {/* Slide indicators */}
-            <div style={{ display: "flex", gap: 8 }}>
-              {heroImages.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setActiveSlide(i)}
-                  aria-label={`Show background image ${i + 1}`}
-                  aria-current={activeSlide === i}
-                  style={{
-                    width: activeSlide === i ? 32 : 10,
-                    height: 10,
-                    borderRadius: 5,
-                    border: "none",
-                    background: activeSlide === i ? "#C12033" : "rgba(255,255,255,0.35)",
-                    cursor: "pointer",
-                    transition: "all 0.4s ease",
-                    padding: 0,
-                  }}
-                />
               ))}
             </div>
           </div>
@@ -316,6 +245,9 @@ const HomePage = ({ isVisible }) => {
           </div>
         </div>
       </section>
+
+      {/* ==================== EXPLODED MACHINE ==================== */}
+      <ExplodedMachine />
 
       {/* ==================== HOW SERVICE WORKS ==================== */}
       <section id="process" data-animate style={{

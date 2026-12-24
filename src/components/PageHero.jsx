@@ -1,9 +1,17 @@
 import Breadcrumbs from "./Breadcrumbs";
+import MachineVideo from "./MachineVideo";
 
 // Standard header band for interior pages.
 // `title` can include a <span className="red-accent"> for the highlighted words.
-const PageHero = ({ eyebrow, title, description, actions, breadcrumbs, children }) => (
-  <section className="page-hero">
+// `video` names a clip in public/animations to play behind a dark version of the header.
+const PageHero = ({ eyebrow, title, description, actions, breadcrumbs, video, children }) => (
+  <section className={`page-hero${video ? " page-hero-dark" : ""}`}>
+    {video && (
+      <>
+        <MachineVideo name={video} className="page-hero-video" loop />
+        <div className="page-hero-shade" />
+      </>
+    )}
     <div className="hero-grid" />
     <div style={{
       position: "absolute",
